@@ -1,0 +1,1995 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>شركة عليم العقارية | Aleem Real Estate Company</title>
+    <!-- تحميل خط القاهرة وتجوال للغة العربية -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        display: ['Cairo', 'sans-serif'],
+                        sans: ['Tajawal', 'sans-serif'],
+                    },
+                    colors: {
+                        emeraldDeep: 'var(--emerald-deep)',
+                        emeraldMain: 'var(--emerald-main)',
+                        emeraldLight: 'var(--emerald-light)',
+                        goldLight: 'var(--gold-light)',
+                        goldMid: 'var(--gold-mid)',
+                        goldDark: 'var(--gold-dark)',
+                        creamCard: 'var(--cream-card)',
+                    }
+                }
+            }
+        };
+    </script>
+
+    <style>
+        /* الثيم الافتراضي: زمردي وذهبي ملكي */
+        :root {
+            --emerald-deep: #042818;
+            --emerald-main: #084C2E;
+            --emerald-light: #0E6840;
+            --gold-light: #E8CB85;
+            --gold-mid: #C89F48;
+            --gold-dark: #9B7122;
+            --cream-card: #FBF9F2;
+            --card-text: #0A2217;
+            --card-subtext: #274436;
+        }
+
+        /* ثيم ليلي داكن فاخر */
+        [data-palette="royal-dark"] {
+            --emerald-deep: #02120B;
+            --emerald-main: #063520;
+            --emerald-light: #0A4D30;
+            --gold-light: #F3D78E;
+            --gold-mid: #C99E3E;
+            --gold-dark: #8C6615;
+            --cream-card: #F5F2E8;
+            --card-text: #071911;
+            --card-subtext: #264034;
+        }
+
+        /* ثيم كلاسيكي رملي دافئ */
+        [data-palette="sand-classic"] {
+            --emerald-deep: #073822;
+            --emerald-main: #0C5535;
+            --emerald-light: #147349;
+            --gold-light: #E8C77E;
+            --gold-mid: #B88D39;
+            --gold-dark: #86611B;
+            --cream-card: #FFFDF8;
+            --card-text: #10251B;
+            --card-subtext: #344E42;
+        }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background: linear-gradient(180deg, var(--emerald-main) 0%, var(--emerald-deep) 58%, #02180E 100%);
+            color: #FFFFFF;
+            min-height: 100vh;
+            padding-bottom: 88px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, .font-heading {
+            font-family: 'Cairo', sans-serif;
+        }
+
+        /* زر ذهبي معدني فاخر */
+        .gold-metallic-btn {
+            background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold-mid) 52%, var(--gold-dark) 100%);
+            color: #082417;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.65);
+            border: 1px solid rgba(255, 235, 180, 0.55);
+        }
+        .gold-metallic-btn:hover {
+            filter: brightness(1.05);
+        }
+
+        /* زر زمردي متدرج */
+        .emerald-gradient-btn {
+            background: linear-gradient(180deg, var(--emerald-light) 0%, var(--emerald-main) 60%, var(--emerald-deep) 100%);
+            border: 1px solid rgba(216, 182, 106, 0.45);
+            box-shadow: 0 5px 14px rgba(0, 0, 0, 0.32);
+        }
+        .emerald-gradient-btn:hover {
+            filter: brightness(1.08);
+        }
+
+        /* بطاقة الخدمة الزمردية */
+        .service-card-box {
+            background: linear-gradient(165deg, rgba(14, 104, 64, 0.55) 0%, rgba(4, 40, 24, 0.92) 100%);
+            border: 1.5px solid rgba(218, 184, 108, 0.55);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 240, 195, 0.2);
+            transition: transform 0.2s ease, border-color 0.2s ease;
+        }
+        .service-card-box:hover {
+            transform: translateY(-2px);
+            border-color: var(--gold-light);
+        }
+
+        /* أفق معماري سفلي */
+        .skyline-backdrop {
+            pointer-events: none;
+            position: fixed;
+            inset-x: 0;
+            bottom: 68px;
+            height: 150px;
+            opacity: 0.16;
+            z-index: 0;
+        }
+
+        .plot-svg-cell {
+            cursor: pointer;
+            transition: filter 0.2s ease;
+        }
+        .plot-svg-cell:hover {
+            filter: brightness(1.15);
+        }
+
+        @keyframes modalFadeIn {
+            from { opacity: 0; transform: translateY(10px) scale(0.98); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        .modal-anim {
+            animation: modalFadeIn 0.2s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-goldMid selection:text-emeraldDeep">
+
+    <!-- أفق معماري في أسفل الخلفية -->
+    <svg class="skyline-backdrop" viewBox="0 0 1200 160" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M0 160V95H35V75H70V110H105V55H145V85H180V120H220V65H265V100H310V45H360V90H400V115H445V60H495V95H540V40H595V88H640V110H685V58H735V92H780V48H835V96H880V118H925V62H975V98H1020V52H1075V94H1120V112H1160V72H1200V160H0Z" fill="#DFC178"/>
+    </svg>
+
+    <!-- ==================== 1. الهيدر والشريط العلوي ==================== -->
+    <header class="relative z-20 bg-gradient-to-b from-[#FFFFFF] via-[#FBF9F2] to-[#EFE8D6] text-emeraldDeep border-b-2 border-goldMid/70 shadow-lg">
+        <div class="max-w-3xl mx-auto px-3.5 sm:px-6 py-2.5 flex items-center justify-between gap-2">
+            <!-- شعار شركة عليم العقارية -->
+            <a href="#top-section" class="flex flex-col items-start group shrink-0">
+                <svg viewBox="0 0 230 94" class="h-10 sm:h-12 w-auto transition-transform duration-200 group-hover:scale-[1.02]" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="شعار عليم">
+                    <path d="M22 70 L30 60 H44 V50 C44 40 53 33 64 33 C74 33 82 40 82 49 V60 H92 V33 H107 V60 H117 V12 L132 8 V60 H145 C152 46 165 34 185 30 L188 36 C173 41 164 49 161 58 L185 60 L176 70 H22 Z" fill="#084C2E"/>
+                    <circle cx="63" cy="49" r="6.5" fill="#FBF9F2"/>
+                    <path d="M105 76 L98 89 H105 L112 76 H105 Z" fill="#084C2E"/>
+                    <path d="M117 76 L110 89 H117 L124 76 H117 Z" fill="#084C2E"/>
+                </svg>
+                <div class="-mt-0.5 leading-tight">
+                    <div id="headerBrandAr" class="font-heading font-black text-[13px] sm:text-sm text-[#063A22]">شركة عليم العقارية</div>
+                    <div id="headerBrandEn" dir="ltr" class="text-[10px] sm:text-[11px] font-bold text-[#1B4332] tracking-tight">Aleem Real Estate Company</div>
+                </div>
+            </a>
+
+            <!-- زر لوحة التحكم وزر القائمة -->
+            <div class="flex items-center gap-2">
+                <button onclick="openAdminPanel('ads')" class="emerald-gradient-btn text-white px-3.5 sm:px-4 py-2 rounded-xl font-heading font-extrabold text-xs sm:text-sm flex items-center gap-2 transition active:scale-95">
+                    <i class="fa-solid fa-gear text-goldLight animate-spin" style="animation-duration: 12s;"></i>
+                    <span>لوحة التحكم</span>
+                </button>
+
+                <button onclick="toggleSideDrawer()" aria-label="فتح القائمة" class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-b from-[#0A5C38] to-[#042C1A] text-goldLight border border-goldMid/60 shadow-md flex items-center justify-center transition active:scale-95">
+                    <i class="fa-solid fa-bars text-lg"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- القائمة الجانبية المنسدلة -->
+    <div id="sideDrawer" class="fixed inset-0 z-50 hidden">
+        <div onclick="toggleSideDrawer()" class="absolute inset-0 bg-black/65 backdrop-blur-xs"></div>
+        <aside class="relative w-72 max-w-[82vw] h-full bg-gradient-to-b from-[#084C2E] to-[#031F12] border-l border-goldMid/50 p-5 flex flex-col justify-between shadow-2xl modal-anim z-10">
+            <div class="space-y-5">
+                <div class="flex items-center justify-between border-b border-goldMid/30 pb-3.5">
+                    <div>
+                        <p id="drawerCompanyAr" class="font-heading font-black text-base text-white">شركة عليم العقارية</p>
+                        <p id="drawerCompanyEn" dir="ltr" class="text-xs text-goldLight font-semibold">Aleem Real Estate Company</p>
+                    </div>
+                    <button onclick="toggleSideDrawer()" class="w-8 h-8 rounded-lg bg-white/10 text-white flex items-center justify-center">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+
+                <nav class="space-y-1.5 text-sm font-bold">
+                    <a href="#top-section" onclick="toggleSideDrawer()" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl bg-goldMid/20 text-goldLight border border-goldMid/40">
+                        <i class="fa-solid fa-house w-4 text-center"></i>
+                        <span>الرئيسية</span>
+                    </a>
+                    <a href="#featured-ads-section" onclick="toggleSideDrawer()" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl hover:bg-white/10 text-white transition">
+                        <i class="fa-solid fa-bullhorn w-4 text-center text-goldLight"></i>
+                        <span>الإعلانات المميزة</span>
+                    </a>
+                    <a href="#explorer-section" onclick="toggleSideDrawer()" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl hover:bg-white/10 text-white transition">
+                        <i class="fa-solid fa-map-location-dot w-4 text-center text-goldLight"></i>
+                        <span>المشاريع والأراضي</span>
+                    </a>
+                    <a href="#services-section" onclick="toggleSideDrawer()" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl hover:bg-white/10 text-white transition">
+                        <i class="fa-solid fa-briefcase w-4 text-center text-goldLight"></i>
+                        <span>خدماتنا العقارية</span>
+                    </a>
+                    <button onclick="toggleSideDrawer(); openAdminPanel('ads');" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl hover:bg-white/10 text-goldLight transition text-right">
+                        <i class="fa-solid fa-sliders w-4 text-center"></i>
+                        <span>إدارة المحتوى والإعلانات</span>
+                    </button>
+                </nav>
+            </div>
+
+            <div class="border-t border-goldMid/30 pt-4 space-y-2.5">
+                <a id="drawerWaLink" href="https://wa.me/966554265116" target="_blank" class="w-full py-2.5 px-3 rounded-xl bg-[#25D366] text-white font-bold text-xs flex items-center justify-center gap-2">
+                    <i class="fa-brands fa-whatsapp text-base"></i>
+                    <span>واتساب مباشر: <span class="drawer-phone-text" dir="ltr">0554265116</span></span>
+                </a>
+                <a id="drawerCallLink" href="tel:0554265116" class="w-full py-2.5 px-3 rounded-xl gold-metallic-btn font-extrabold text-xs flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-phone"></i>
+                    <span>اتصال: <span class="drawer-phone-text" dir="ltr">0554265116</span></span>
+                </a>
+            </div>
+        </aside>
+    </div>
+
+    <!-- ==================== المحتوى الرئيسي ==================== -->
+    <main id="top-section" class="relative z-10 max-w-3xl mx-auto px-3 sm:px-5 pt-4 space-y-5">
+
+        <!-- ==================== قسم الهيرو والصور المعمارية ==================== -->
+        <section class="relative rounded-3xl overflow-hidden border border-goldMid/50 shadow-2xl bg-[#052B1A]">
+            <div class="relative h-[320px] sm:h-[370px] w-full overflow-hidden">
+                <img id="heroSlideImg" src="" alt="عرض عقاري لشركة عليم العقارية" class="w-full h-full object-cover transition-all duration-500">
+                <div class="absolute inset-0 bg-gradient-to-l from-[#042919]/95 via-[#053621]/75 to-black/25"></div>
+                <div class="absolute inset-0 bg-gradient-to-t from-[#031F12]/95 via-transparent to-black/20"></div>
+
+                <div class="relative z-10 h-full p-4 sm:p-6 flex flex-col justify-between">
+                    <div class="max-w-[76%] sm:max-w-[66%] space-y-1.5 pt-1">
+                        <h1 id="heroHeadline" class="font-heading font-black text-xl sm:text-3xl text-white leading-snug drop-shadow">
+                            استثمر بذكاء .. مع شركة عليم العقارية
+                        </h1>
+                        <p id="heroSubheadline" class="text-xs sm:text-sm font-bold text-[#E9F5EE] drop-shadow">
+                            أراضي .. مخططات .. فرص استثمارية واعدة
+                        </p>
+
+                        <!-- زر الاتصال والواتساب الذهبي -->
+                        <div class="pt-2 flex flex-wrap items-center gap-2">
+                            <a id="heroContactPill" href="https://wa.me/966554265116" target="_blank" class="inline-flex flex-col items-center justify-center px-5 sm:px-7 py-2 rounded-2xl gold-metallic-btn transition transform active:scale-95">
+                                <div class="flex items-center gap-2 font-heading font-black text-lg sm:text-2xl leading-none" dir="ltr">
+                                    <i class="fa-solid fa-phone-volume text-sm sm:text-base"></i>
+                                    <i class="fa-brands fa-whatsapp text-base sm:text-lg"></i>
+                                    <span id="heroPhoneNumber">0554265116</span>
+                                </div>
+                                <span class="text-[10px] sm:text-xs font-extrabold text-[#0A291B] mt-1">
+                                    اتصال مباشر • واتساب برسالة جاهزة
+                                </span>
+                            </a>
+                            <a id="heroDirectCallBadge" href="tel:0554265116" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#042818]/85 hover:bg-[#042818] text-goldLight border border-goldMid/50 text-xs font-extrabold transition">
+                                <i class="fa-solid fa-phone"></i>
+                                <span>اتصال هاتفي</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div id="heroDotsContainer" class="flex items-center justify-center gap-2 pb-1"></div>
+                </div>
+
+                <button onclick="prevHeroSlide()" aria-label="السابق" class="absolute right-2.5 top-1/2 -translate-y-1/2 z-20 w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-black/45 hover:bg-black/70 border border-goldMid/50 text-goldLight flex items-center justify-center transition">
+                    <i class="fa-solid fa-chevron-right text-sm"></i>
+                </button>
+                <button onclick="nextHeroSlide()" aria-label="التالي" class="absolute left-2.5 top-1/2 -translate-y-1/2 z-20 w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-black/45 hover:bg-black/70 border border-goldMid/50 text-goldLight flex items-center justify-center transition">
+                    <i class="fa-solid fa-chevron-left text-sm"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- ==================== شريط البيانات الأساسية للمخطط ==================== -->
+        <section class="rounded-2xl bg-gradient-to-r from-[#042818] via-[#095534] to-[#042818] border border-goldMid/60 shadow-lg overflow-hidden">
+            <div class="grid grid-cols-2 sm:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x sm:divide-x-reverse divide-goldMid/35 text-center py-3 px-2">
+                <div class="px-2 py-1 space-y-0.5">
+                    <div class="flex items-center justify-center gap-1 text-[11px] sm:text-xs font-bold text-goldLight">
+                        <i class="fa-solid fa-location-dot"></i>
+                        <span>الموقع</span>
+                    </div>
+                    <p id="metaLocationVal" class="font-heading font-extrabold text-xs sm:text-sm text-white truncate">الرياض - حي العارض</p>
+                </div>
+
+                <div class="px-2 py-1 space-y-0.5">
+                    <div class="flex items-center justify-center gap-1 text-[11px] sm:text-xs font-bold text-goldLight">
+                        <i class="fa-solid fa-file-contract"></i>
+                        <span>رخصة الإعلان</span>
+                    </div>
+                    <p id="metaLicenseVal" class="font-heading font-extrabold text-xs sm:text-sm text-white font-mono">7200473315</p>
+                </div>
+
+                <div class="px-2 py-1 space-y-0.5">
+                    <div class="flex items-center justify-center gap-1 text-[11px] sm:text-xs font-bold text-goldLight">
+                        <i class="fa-solid fa-up-right-and-down-left-from-center"></i>
+                        <span>المساحات</span>
+                    </div>
+                    <p id="metaAreasVal" class="font-heading font-extrabold text-xs sm:text-sm text-white">300 - 1,200 م²</p>
+                </div>
+
+                <div class="px-2 py-1 space-y-0.5">
+                    <div class="flex items-center justify-center gap-1 text-[11px] sm:text-xs font-bold text-goldLight">
+                        <i class="fa-solid fa-coins"></i>
+                        <span>الأسعار تبدأ من</span>
+                    </div>
+                    <p id="metaStartPriceVal" class="font-heading font-extrabold text-xs sm:text-sm text-goldLight">1,250,000 ريال</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== قسم الإعلانات المميزة (يُدار من لوحة التحكم) ==================== -->
+        <section id="featured-ads-section" class="space-y-3">
+            <div class="flex items-center justify-between px-1">
+                <div class="flex items-center gap-2">
+                    <i class="fa-solid fa-bullhorn text-goldLight text-base"></i>
+                    <h2 class="font-heading font-black text-base sm:text-lg text-goldLight">إعلانات وعروض مميزة</h2>
+                </div>
+                <button onclick="openAdminPanel('ads')" class="text-xs font-bold text-[#D9EFE4] hover:text-goldLight underline">
+                    + إضافة / إدارة الإعلانات
+                </button>
+            </div>
+            <div id="featuredAdsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <!-- تُملأ ديناميكياً من appData.ads -->
+            </div>
+        </section>
+
+        <!-- ==================== 2. مستكشف الأراضي والمخططات التفاعلي ==================== -->
+        <section id="explorer-section" class="space-y-3">
+            <!-- شريط البحث -->
+            <div class="relative">
+                <input id="plotSearchInput" type="text" oninput="renderExplorer()" placeholder="ابحث برقم القطعة أو الموقع..." class="w-full rounded-2xl bg-[var(--cream-card)] text-[var(--card-text)] placeholder-[#5A6D63] font-bold text-sm py-3 pr-4 pl-11 border border-goldMid/60 shadow-md focus:outline-none focus:ring-2 focus:ring-goldLight">
+                <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-[#084C2E] text-base"></i>
+            </div>
+
+            <!-- أزرار أنماط العرض الثلاثة -->
+            <div class="grid grid-cols-3 gap-2.5">
+                <button onclick="setViewMode('cards')" id="modeBtn-cards" class="py-2.5 px-3 rounded-xl font-heading font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 transition active:scale-95">
+                    <i class="fa-solid fa-border-all"></i>
+                    <span>بطاقات</span>
+                </button>
+                <button onclick="setViewMode('table')" id="modeBtn-table" class="py-2.5 px-3 rounded-xl font-heading font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 transition active:scale-95">
+                    <i class="fa-solid fa-table-cells"></i>
+                    <span>جدول</span>
+                </button>
+                <button onclick="setViewMode('map')" id="modeBtn-map" class="py-2.5 px-3 rounded-xl font-heading font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 transition active:scale-95">
+                    <i class="fa-solid fa-location-dot"></i>
+                    <span>مخطط تفاعلي</span>
+                </button>
+            </div>
+
+            <!-- الفلاتر الثلاثة: نوع الإستخدام، الحالة، الترتيب حسب -->
+            <div class="grid grid-cols-3 gap-2">
+                <select id="filterUsage" onchange="renderExplorer()" class="w-full rounded-xl bg-[var(--cream-card)] text-[var(--card-text)] font-bold text-[11px] sm:text-xs py-2.5 px-2.5 border border-goldMid/50 shadow-sm focus:outline-none">
+                    <option value="all">نوع الإستخدام: الكل</option>
+                    <option value="سكني">نوع الإستخدام: سكني</option>
+                    <option value="تجاري">نوع الإستخدام: تجاري</option>
+                    <option value="استثماري">نوع الإستخدام: استثماري</option>
+                </select>
+
+                <select id="filterStatus" onchange="renderExplorer()" class="w-full rounded-xl bg-[var(--cream-card)] text-[var(--card-text)] font-bold text-[11px] sm:text-xs py-2.5 px-2.5 border border-goldMid/50 shadow-sm focus:outline-none">
+                    <option value="all">الحالة: الكل</option>
+                    <option value="available">الحالة: متاح</option>
+                    <option value="reserved">الحالة: محجوز</option>
+                    <option value="sold">الحالة: مباع</option>
+                </select>
+
+                <select id="filterSort" onchange="renderExplorer()" class="w-full rounded-xl bg-[var(--cream-card)] text-[var(--card-text)] font-bold text-[11px] sm:text-xs py-2.5 px-2.5 border border-goldMid/50 shadow-sm focus:outline-none">
+                    <option value="price-asc">الترتيب حسب: السعر</option>
+                    <option value="price-desc">الترتيب: السعر الأعلى</option>
+                    <option value="area-desc">الترتيب: المساحة الأكبر</option>
+                    <option value="number-asc">الترتيب: رقم القطعة</option>
+                </select>
+            </div>
+
+            <!-- منطقة عرض القطع -->
+            <div id="plotsDisplayArea" class="pt-1 space-y-3"></div>
+        </section>
+
+        <!-- ==================== 3. خدماتنا العقارية المتكاملة ==================== -->
+        <section id="services-section" class="pt-3 space-y-4">
+            <div class="flex items-center justify-center gap-3">
+                <span class="h-[1px] flex-1 bg-gradient-to-l from-goldLight/80 to-transparent"></span>
+                <h2 id="servicesSectionHeading" class="font-heading font-black text-lg sm:text-2xl text-goldLight drop-shadow">
+                    خدماتنا العقارية المتكاملة
+                </h2>
+                <span class="h-[1px] flex-1 bg-gradient-to-r from-goldLight/80 to-transparent"></span>
+            </div>
+
+            <div id="servicesGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-3"></div>
+
+            <a id="servicesWaBar" href="https://wa.me/966554265116" target="_blank" class="w-full py-3 px-4 rounded-2xl gold-metallic-btn font-heading font-black text-sm sm:text-base flex items-center justify-center gap-2.5 transition active:scale-[0.99]">
+                <i class="fa-brands fa-whatsapp text-xl text-[#0A3D24]"></i>
+                <span>اطلب الخدمة عبر واتساب <span id="servicesBarPhone" dir="ltr">0554265116</span></span>
+            </a>
+        </section>
+
+    </main>
+
+    <!-- ==================== شريط التنقل السفلي الثابت ==================== -->
+    <nav class="fixed bottom-0 inset-x-0 z-30 bg-gradient-to-t from-[#02190E] via-[#05331E] to-[#084C2E] border-t border-goldMid/55 shadow-2xl">
+        <div class="max-w-3xl mx-auto grid grid-cols-5 items-center h-16 px-1">
+            <button onclick="toggleSideDrawer()" class="flex flex-col items-center justify-center gap-1 text-[#C8DFD4] hover:text-goldLight transition py-1">
+                <i class="fa-solid fa-ellipsis text-base"></i>
+                <span class="text-[11px] font-bold">المزيد</span>
+            </button>
+
+            <a id="navCallBtn" href="tel:0554265116" class="flex flex-col items-center justify-center gap-1 text-[#C8DFD4] hover:text-goldLight transition py-1">
+                <i class="fa-solid fa-phone text-sm"></i>
+                <span class="text-[11px] font-bold">اتصل بنا</span>
+            </a>
+
+            <a href="#services-section" class="flex flex-col items-center justify-center gap-1 text-[#C8DFD4] hover:text-goldLight transition py-1">
+                <i class="fa-solid fa-book-open text-sm"></i>
+                <span class="text-[11px] font-bold">الخدمات</span>
+            </a>
+
+            <a href="#explorer-section" class="flex flex-col items-center justify-center gap-1 text-[#C8DFD4] hover:text-goldLight transition py-1">
+                <i class="fa-solid fa-file-lines text-sm"></i>
+                <span class="text-[11px] font-bold">المشاريع</span>
+            </a>
+
+            <a href="#top-section" class="flex flex-col items-center justify-center gap-1 text-goldLight font-extrabold py-1 relative">
+                <span class="w-8 h-1 rounded-full bg-goldLight absolute -top-0.5"></span>
+                <i class="fa-solid fa-house text-base"></i>
+                <span class="text-[11px] font-black">الرئيسية</span>
+            </a>
+        </div>
+    </nav>
+
+    <!-- ==================== نافذة تفاصيل القطعة والمخطط والحاسبة ==================== -->
+    <div id="plotModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-4">
+        <div onclick="closePlotModal()" class="absolute inset-0 bg-black/75 backdrop-blur-xs"></div>
+        <div class="relative w-full max-w-lg rounded-3xl bg-[var(--cream-card)] text-[var(--card-text)] border-2 border-goldMid shadow-2xl overflow-hidden z-10 max-h-[92vh] overflow-y-auto modal-anim">
+            <div class="bg-gradient-to-r from-[#084C2E] to-[#042818] text-white px-5 py-4 flex items-center justify-between border-b border-goldMid/50">
+                <div>
+                    <span id="pmBlockLabel" class="text-[11px] font-bold text-goldLight block">الرياض - حي العارض</span>
+                    <h3 id="pmTitle" class="font-heading font-black text-lg sm:text-xl">قطعة رقم 287</h3>
+                </div>
+                <button onclick="closePlotModal()" class="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 text-white flex items-center justify-center">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="p-4 sm:p-5 space-y-4">
+                <div class="relative h-48 rounded-2xl overflow-hidden border border-goldMid/40 bg-[#052B1A]">
+                    <img id="pmImg" src="" alt="صورة القطعة" class="w-full h-full object-cover">
+                    <span id="pmStatusBadge" class="absolute top-3 right-3 px-3 py-1 rounded-full text-xs font-extrabold text-white bg-emerald-600 shadow">متاح</span>
+                    <button type="button" onclick="toggleModalKroki()" class="absolute bottom-3 left-3 px-3 py-1.5 rounded-xl bg-[#042818]/90 text-goldLight border border-goldMid/60 text-xs font-extrabold flex items-center gap-1.5">
+                        <i class="fa-solid fa-map"></i>
+                        <span>عرض المخطط / الكروكي</span>
+                    </button>
+                </div>
+
+                <!-- كروكي وصورة المخطط المرفق -->
+                <div id="pmKrokiBox" class="hidden rounded-2xl bg-[#042818] text-white p-3.5 border border-goldMid/60 space-y-2.5">
+                    <div class="flex items-center justify-between text-xs font-bold text-goldLight">
+                        <span>مخطط / كروكي القطعة</span>
+                        <span id="pmKrokiStreet">الواجهة: شمالية | عرض الشارع: 15 م</span>
+                    </div>
+                    <img id="pmBlueprintImg" src="" alt="مخطط القطعة" class="w-full h-36 object-cover rounded-xl border border-goldMid/40">
+                    <svg viewBox="0 0 360 110" class="w-full h-24 bg-[#073B23] rounded-xl border border-goldMid/30">
+                        <rect x="75" y="18" width="210" height="62" rx="6" fill="#C89F48" fill-opacity="0.25" stroke="#E8CB85" stroke-width="2.5"/>
+                        <text x="180" y="45" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="bold" id="pmSvgPlotCode">قطعة 287</text>
+                        <text x="180" y="65" text-anchor="middle" fill="#E8CB85" font-size="11" font-weight="bold" id="pmSvgPlotArea">450 م²</text>
+                        <rect x="30" y="86" width="300" height="16" rx="3" fill="#0E6840"/>
+                        <text x="180" y="98" text-anchor="middle" fill="#FFFFFF" font-size="10" font-weight="bold" id="pmSvgStreetText">شارع الخدمات الرئيسي</text>
+                    </svg>
+                </div>
+
+                <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 text-center">
+                    <div class="rounded-2xl bg-[#F2EDE0] p-3 border border-goldMid/30">
+                        <span class="text-[11px] font-bold text-[#496155] block">المساحة</span>
+                        <span id="pmArea" class="font-heading font-black text-sm sm:text-base text-[#0A2217]">450 م²</span>
+                    </div>
+                    <div class="rounded-2xl bg-[#F2EDE0] p-3 border border-goldMid/30">
+                        <span class="text-[11px] font-bold text-[#496155] block">سعر المتر</span>
+                        <span id="pmMeterPrice" class="font-heading font-black text-sm sm:text-base text-[#084C2E]">2,200 ريال</span>
+                    </div>
+                    <div class="col-span-2 sm:col-span-1 rounded-2xl gold-metallic-btn p-3">
+                        <span class="text-[11px] font-extrabold text-[#0A2217] block">الإجمالي</span>
+                        <span id="pmTotalPrice" class="font-heading font-black text-sm sm:text-base text-[#0A2217]">990,000 ريال</span>
+                    </div>
+                </div>
+
+                <!-- حاسبة ضريبة التصرفات العقارية 5% -->
+                <div class="rounded-2xl bg-[#EFE9D8] border border-goldMid/45 p-3.5 space-y-1.5 text-xs sm:text-sm">
+                    <div class="font-heading font-extrabold text-[#084C2E] border-b border-goldMid/30 pb-1.5">
+                        <i class="fa-solid fa-calculator text-goldDark ml-1.5"></i>حاسبة التكلفة وضريبة التصرفات العقارية (5%)
+                    </div>
+                    <div class="flex justify-between font-bold text-[#354C41]">
+                        <span>قيمة الأرض الأساسية:</span>
+                        <span id="pmCalcBase">990,000 ريال</span>
+                    </div>
+                    <div class="flex justify-between font-bold text-amber-800">
+                        <span>ضريبة التصرفات العقارية (5%):</span>
+                        <span id="pmCalcTax">49,500 ريال</span>
+                    </div>
+                    <div class="flex justify-between font-heading font-black text-sm sm:text-base text-[#084C2E] pt-1.5 border-t border-goldMid/30">
+                        <span>الإجمالي التقديري شامل الضريبة:</span>
+                        <span id="pmCalcGrand">1,039,500 ريال</span>
+                    </div>
+                </div>
+
+                <!-- نموذج حجز القطعة -->
+                <form onsubmit="submitPlotReservation(event)" class="space-y-3">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                        <input type="text" id="resNameInput" required placeholder="الاسم الكريم *" class="rounded-xl bg-white border border-goldMid/50 px-3.5 py-2.5 text-xs sm:text-sm font-bold text-[#0A2217] focus:outline-none focus:border-[#084C2E]">
+                        <input type="tel" id="resPhoneInput" required placeholder="رقم الجوال *" dir="ltr" class="rounded-xl bg-white border border-goldMid/50 px-3.5 py-2.5 text-xs sm:text-sm font-bold text-right text-[#0A2217] focus:outline-none focus:border-[#084C2E]">
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                        <button type="submit" class="py-3 px-4 rounded-xl emerald-gradient-btn text-white font-heading font-extrabold text-xs sm:text-sm">
+                            تأكيد طلب الحجز
+                        </button>
+                        <a id="pmWaDirectBtn" href="#" target="_blank" class="py-3 px-4 rounded-xl bg-[#16A34A] hover:bg-[#15803D] text-white font-heading font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 shadow">
+                            <i class="fa-brands fa-whatsapp text-lg"></i>
+                            <span>احجز الآن عبر واتساب</span>
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== 4. لوحة التحكم الشاملة (5 تبويبات) ==================== -->
+    <div id="adminModal" class="fixed inset-0 z-50 hidden bg-[#031B10]/95 backdrop-blur-md overflow-y-auto">
+        <div class="max-w-4xl mx-auto px-3.5 sm:px-6 py-5 pb-20 space-y-5">
+
+            <!-- شريط لوحة التحكم العلوي -->
+            <div class="rounded-2xl bg-gradient-to-r from-[#084C2E] to-[#042818] border border-goldMid/60 p-4 flex flex-wrap items-center justify-between gap-3 shadow-xl">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl gold-metallic-btn flex items-center justify-center text-lg">
+                        <i class="fa-solid fa-sliders"></i>
+                    </div>
+                    <div>
+                        <h2 class="font-heading font-black text-base sm:text-xl text-white">لوحة تحكم شركة عليم العقارية</h2>
+                        <p class="text-[11px] sm:text-xs text-goldLight font-semibold">إدارة شاملة للإعلانات، الأراضي، النصوص، الخدمات والحجوزات، والتصاميم</p>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-2">
+                    <button onclick="resetAllToDefault()" class="px-3 py-2 rounded-xl bg-red-900/60 hover:bg-red-800 text-red-100 border border-red-400/30 text-xs font-bold transition">
+                        استعادة الافتراضي
+                    </button>
+                    <button onclick="closeAdminPanel()" class="px-4 py-2 rounded-xl gold-metallic-btn font-heading font-extrabold text-xs sm:text-sm flex items-center gap-1.5">
+                        <i class="fa-solid fa-check"></i>
+                        <span>حفظ والعودة</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- تبويبات لوحة التحكم الخمسة -->
+            <div class="flex items-center gap-2 overflow-x-auto pb-1">
+                <button onclick="switchAdminTab('ads')" id="admBtn-ads" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-heading font-extrabold whitespace-nowrap transition">
+                    1. الإعلانات والصور
+                </button>
+                <button onclick="switchAdminTab('plots')" id="admBtn-plots" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-heading font-extrabold whitespace-nowrap transition">
+                    2. الأراضي والمخططات
+                </button>
+                <button onclick="switchAdminTab('texts')" id="admBtn-texts" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-heading font-extrabold whitespace-nowrap transition">
+                    3. النصوص والبيانات
+                </button>
+                <button onclick="switchAdminTab('services')" id="admBtn-services" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-heading font-extrabold whitespace-nowrap transition">
+                    4. الخدمات والحجوزات
+                </button>
+                <button onclick="switchAdminTab('design')" id="admBtn-design" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-heading font-extrabold whitespace-nowrap transition">
+                    5. التصميم والألوان
+                </button>
+            </div>
+
+            <!-- ---------------- التبويب 1: الإعلانات والصور ---------------- -->
+            <div id="admSec-ads" class="adm-pane space-y-4">
+                <form onsubmit="saveAdForm(event)" class="rounded-3xl bg-[#073B23]/90 border border-goldMid/50 p-4 sm:p-6 space-y-4 shadow-xl">
+                    <div class="flex items-center justify-between border-b border-goldMid/25 pb-3">
+                        <h3 id="adFormHeading" class="font-heading font-black text-base sm:text-lg text-goldLight">إضافة إعلان أو عرض مميز بالصور</h3>
+                        <button type="button" id="cancelAdEdit" onclick="resetAdForm()" class="hidden text-xs font-bold text-red-300 underline">إلغاء التعديل</button>
+                    </div>
+
+                    <input type="hidden" id="afId">
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <div>
+                            <label class="block text-xs font-bold text-goldLight mb-1">عنوان الإعلان *</label>
+                            <input type="text" id="afTitle" required placeholder="مثال: طرح جديد في حي العارض" class="w-full rounded-xl bg-[#FBF9F2] text-[#0A2217] px-3.5 py-2 text-xs sm:text-sm font-bold">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-goldLight mb-1">شارة الإعلان</label>
+                            <input type="text" id="afBadge" placeholder="عرض حصري / جديد" class="w-full rounded-xl bg-[#FBF9F2] text-[#0A2217] px-3.5 py-2 text-xs sm:text-sm font-bold">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-goldLight mb-1">وصف مختصر *</label>
+                            <input type="text" id="afDesc" required placeholder="قطع سكنية وتجارية بأسعار تنافسية" class="w-full rounded-xl bg-[#FBF9F2] text-[#0A2217] px-3.5 py-2 text-xs sm:text-sm font-bold">
+                        </div>
+                    </div>
+
+                    <div class="rounded-2xl bg-[#042818] border border-dashed border-goldMid/60 p-3.5 space-y-2.5">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <span class="text-xs font-bold text-white">صورة الإعلان</span>
+                            <label class="cursor-pointer px-3.5 py-1.5 rounded-xl gold-metallic-btn text-xs font-extrabold flex items-center gap-1.5">
+                                <i class="fa-solid fa-upload"></i>
+                                <span>رفع صورة من الجهاز</span>
+                                <input type="file" accept="image/*" onchange="onImageFileCompressed(event, 'afImgUrl', 'afPreviewWrap', 'afPreviewImg')" class="hidden">
+                            </label>
+                        </div>
+                        <input type="url" id="afImgUrl" oninput="syncPreviewBox('afImgUrl', 'afPreviewWrap', 'afPreviewImg')" placeholder="أو الصق رابط الصورة المباشر (https://...)" class="w-full rounded-xl bg-[#FBF9F2] text-[#0A2217] px-3 py-2 text-xs font-semibold">
+                        <div id="afPreviewWrap" class="hidden">
+                            <img id="afPreviewImg" src="" alt="معاينة الإعلان" class="h-24 w-40 object-cover rounded-xl border border-goldMid/50">
+                        </div>
+                    </div>
+
+                    <div class="flex justify-end">
+                        <button type="submit" class="px-6 py-2.5 rounded-xl gold-metallic-btn font-heading font-extrabold text-xs sm:text-sm">
+                            نشر وحفظ الإعلان
+                        </button>
+                    </div>
+                </form>
+
+                <div class="rounded-3xl bg-[#073B23]/90 border border-goldMid/50 p-4 sm:p-5 space-y-3">
+                    <h3 class="font-heading font-black text-base text-goldLight">الإعلانات المنشورة في الرئيسية (<span id="admAdsCount">0</span>)</h3>
+                    <div id="admAdsList" class="space-y-2.5"></div>
+                </div>
+            </div>
+
+            <!-- ---------------- التبويب 2: الأراضي والمخططات ---------------- -->
+            <div id="admSec-plots" class="adm-pane hidden space-y-4">
+                <form onsubmit="savePlotForm(event)" class="rounded-3xl bg-[#073B23]/90 border border-goldMid/50 p-4 sm:p-6 space-y-4 shadow-xl">
+                    <div class="flex items-center justify-between border-b border-goldMid/25 pb-3">
+                        <h3 id="plotFormHeading" class="font-heading font-black text-base sm:text-lg text-goldLight">إضافة أو تعديل قطعة أرض ومخططها</h3>
+                        <button type="button" id="cancelPlotEdit" onclick="resetPlotForm()" class="hidden text-xs font-bold text-red-300 underline">إلغاء التعديل</button>
+                    </div>
+
+                    <input type="hidden" id="pfId">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+                        <div>
+                            <label class="block text-xs font-bold text-goldLight mb-1">اسم / رقم القطعة *</label>
+                            <input type="text" id="pfTitle" required placeholder="قطعة رقم 287" class="w-full rounded-xl bg-[#FBF9F2] text-[#0A2217] px-3.5 py-2 text-xs sm:text-sm font-bold">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-goldLight mb-1">الموقع / الحي *</label>
+                            <input type="text" id="pfBlock" required placeholder="الرياض - حي العارض" class="w-full rounded-xl bg-[#FBF9F2] text-[#0A2217] px-3.5 py-2 text-xs sm:text-sm font-bold">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-goldLight mb-1">نوع الاستخدام</label>
+                            <select id="pfUsage" class="w-full rounded-xl bg-[#FBF9F2] text-[#0A2217] px-3.5 py-2 text-xs sm:text-sm font-bold">
+                                <option value="سكني">سكني</option>
+                                <option value="تجاري">تجاري</option>
+                                <option value="استثماري">استثماري</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-goldLight mb-1">المساحة (م²) *</label>
+                            <input type="number" id="pfArea" required min="10" oninput="autoCalcPlotPrice('area')" placeholder="450" class="w-full rounded-xl bg-[#FBF9F2] text-[#0A2217] px-3.5 py-2 text-xs sm:text-sm font-bold">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-goldLight mb-1">سعر المتر (ريال)</label>
+                            <input type="number" id="pfMeterPrice" min="1" oninput="autoCalcPlotPrice('meter')" placeholder="2200" class="w-full rounded-xl bg-[#FBF9F2] text-[#0A2217] px-3.5 py-2 text-xs sm:text-sm font-bold">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-goldLight mb-1">السعر الإجمالي (ريال) *</label>
+                            <input type="number" id="pfPrice" required min="1000" oninput="autoCalcPlotPrice('total')" placeholder="990000" class="w-full rounded-xl bg-[#FBF9F2] text-[#0A2217] px-3.5 py-2 text-xs sm:text-sm font-bold">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-goldLight mb-1">الحالة</label>
+                            <select id="pfStatus" class="w-full rounded-xl bg-[#FBF9F2] text-[#0A2217] px-3.5 py-2 text-xs sm:text-sm font-bold">
+                                <option value="available">متاح</option>
+                                <option value="reserved">محجوز</option>
+                                <option value="sold">مباع</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-goldLight mb-1">الواجهة *</label>
+                            <input type="text" id="pfFacing" required placeholder="شمالية" class="w-full rounded-xl bg-[#FBF9F2] text-[#0A2217] px-3.5 py-2 text-xs sm:text-sm font-bold">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-goldLight mb-1">عرض الشارع *</label>
+                            <input type="text" id="pfStreet" required placeholder="15 م" class="w-full rounded-xl bg-[#FBF9F2] text-[#0A2217] px-3.5 py-2 text-xs sm:text-sm font-bold">
+                        </div>
+                    </div>
+
+                    <!-- صورة القطعة وصورة المخطط / الكروكي -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div class="rounded-2xl bg-[#042818] border border-dashed border-goldMid/60 p-3 space-y-2">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="text-xs font-bold text-white">صورة القطعة</span>
+                                <label class="cursor-pointer px-3 py-1 rounded-xl gold-metallic-btn text-xs font-extrabold">
+                                    <span>رفع صورة</span>
+                                    <input type="file" accept="image/*" onchange="onImageFileCompressed(event, 'pfImgUrl', 'pfPreviewWrap', 'pfPreviewImg')" class="hidden">
+                                </label>
+                            </div>
+                            <input type="url" id="pfImgUrl" oninput="syncPreviewBox('pfImgUrl', 'pfPreviewWrap', 'pfPreviewImg')" placeholder="رابط صورة القطعة (https://...)" class="w-full rounded-xl bg-[#FBF9F2] text-[#0A2217] px-3 py-1.5 text-xs font-semibold">
+                            <div id="pfPreviewWrap" class="hidden">
+                                <img id="pfPreviewImg" src="" alt="معاينة القطعة" class="h-20 w-32 object-cover rounded-xl border border-goldMid/40">
+                            </div>
+                        </div>
+
+                        <div class="rounded-2xl bg-[#042818] border border-dashed border-goldMid/60 p-3 space-y-2">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="text-xs font-bold text-white">صورة المخطط / الكروكي</span>
+                                <label class="cursor-pointer px-3 py-1 rounded-xl bg-[#0E6840] text-white border border-goldMid/40 text-xs font-extrabold">
+                                    <span>رفع مخطط</span>
+                                    <input type="file" accept="image/*" onchange="onImageFileCompressed(event, 'pfBlueprintUrl', 'pfBpPreviewWrap', 'pfBpPreviewImg')" class="hidden">
+                                </label>
+                            </div>
+                            <input type="url" id="pfBlueprintUrl" oninput="syncPreviewBox('pfBlueprintUrl', 'pfBpPreviewWrap', 'pfBpPreviewImg')" placeholder="رابط صورة المخطط (اختياري)" class="w-full rounded-xl bg-[#FBF9F2] text-[#0A2217] px-3 py-1.5 text-xs font-semibold">
+                            <div id="pfBpPreviewWrap" class="hidden">
+                                <img id="pfBpPreviewImg" src="" alt="معاينة المخطط" class="h-20 w-32 object-cover rounded-xl border border-goldMid/40">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex justify-end">
+                        <button type="submit" class="px-6 py-2.5 rounded-xl gold-metallic-btn font-heading font-extrabold text-xs sm:text-sm">
+                            حفظ القطعة
+                        </button>
+                    </div>
+                </form>
+
+                <div class="rounded-3xl bg-[#073B23]/90 border border-goldMid/50 p-4 sm:p-5 space-y-3">
+                    <h3 class="font-heading font-black text-base text-goldLight">الأراضي المسجلة (<span id="admPlotsCountBadge">0</span>)</h3>
+                    <div id="admPlotsList" class="space-y-2.5"></div>
+                </div>
+            </div>
+
+            <!-- ---------------- التبويب 3: النصوص والبيانات والبانر ---------------- -->
+            <div id="admSec-texts" class="adm-pane hidden space-y-4">
+                <form onsubmit="saveBrandForm(event)" class="rounded-3xl bg-[#073B23]/90 border border-goldMid/50 p-4 sm:p-6 space-y-4 shadow-xl">
+                    <h3 class="font-heading font-black text-base sm:text-lg text-goldLight border-b border-goldMid/25 pb-3">تعديل بيانات الشركة، رقم الجوال، والعناوين</h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                        <div>
+                            <label class="block text-xs font-bold text-goldLight mb-1">اسم الشركة (عربي)</label>
+                            <input type="text" id="bfCompanyAr" class="w-full rounded-xl bg-[#FBF9F2] text-[#0A2217] px-3.5 py-2 text-xs sm:text-sm font-bold">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-goldLight mb-1">اسم الشركة (إنجليزي)</label>
+                            <input type="text" id="bfCompanyEn" dir="ltr" class="w-full rounded-xl bg-[#FBF9F2] text-[#0A2217] px-3.5 py-2 text-xs sm:text-sm font-bold text-right">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-goldLight mb-1">رقم الجوال والواتساب (اتصال مباشر)</label>
+                            <input type="text" id="bfPhone" dir="ltr" class="w-full rounded-xl bg-[#FBF9F2] text-[#0A2217] px-3.5 py-2 text-xs sm:text-sm font-bold text-right">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-goldLight mb-1">رقم الواتساب الدولي (مثال: 966554265116)</label>
+                            <input type="text" id="bfWhatsapp" dir="ltr" class="w-full rounded-xl bg-[#FBF9F2] text-[#0A2217] px-3.5 py-2 text-xs sm:text-sm font-bold text-right">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-goldLight mb-1">الموقع</label>
+                            <input type="text" id="bfLocation" class="w-full rounded-xl bg-[#FBF9F2] text-[#0A2217] px-3.5 py-2 text-xs sm:text-sm font-bold">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-goldLight mb-1">رخصة الإعلان</label>
+                            <input type="text" id="bfLicense" class="w-full rounded-xl bg-[#FBF9F2] text-[#0A2217] px-3.5 py-2 text-xs sm:text-sm font-bold">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-goldLight mb-1">المساحات</label>
+                            <input type="text" id="bfAreas" class="w-full rounded-xl bg-[#FBF9F2] text-[#0A2217] px-3.5 py-2 text-xs sm:text-sm font-bold">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-goldLight mb-1">الأسعار تبدأ من</label>
+                            <input type="text" id="bfStartPrice" class="w-full rounded-xl bg-[#FBF9F2] text-[#0A2217] px-3.5 py-2 text-xs sm:text-sm font-bold">
+                        </div>
+                        <div class="sm:col-span-2">
+                            <label class="block text-xs font-bold text-goldLight mb-1">العنوان الرئيسي في الهيرو</label>
+                            <input type="text" id="bfHeroTitle" class="w-full rounded-xl bg-[#FBF9F2] text-[#0A2217] px-3.5 py-2 text-xs sm:text-sm font-bold">
+                        </div>
+                        <div class="sm:col-span-2">
+                            <label class="block text-xs font-bold text-goldLight mb-1">العنوان الفرعي في الهيرو</label>
+                            <input type="text" id="bfHeroSub" class="w-full rounded-xl bg-[#FBF9F2] text-[#0A2217] px-3.5 py-2 text-xs sm:text-sm font-bold">
+                        </div>
+                    </div>
+                    <div class="flex justify-end">
+                        <button type="submit" class="px-6 py-2.5 rounded-xl gold-metallic-btn font-heading font-extrabold text-xs sm:text-sm">حفظ البيانات والنصوص</button>
+                    </div>
+                </form>
+
+                <!-- صور سلايدر البانر الرئيسي -->
+                <div class="rounded-3xl bg-[#073B23]/90 border border-goldMid/50 p-4 sm:p-6 space-y-4 shadow-xl">
+                    <h3 class="font-heading font-black text-base text-goldLight">صور بانر الواجهة الرئيسية</h3>
+                    <form onsubmit="addHeroSlideItem(event)" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                        <input type="text" id="sfCaption" required placeholder="وصف الصورة" class="rounded-xl bg-[#FBF9F2] text-[#0A2217] px-3 py-2 text-xs font-bold">
+                        <input type="url" id="sfUrl" required placeholder="رابط الصورة (https://...)" class="rounded-xl bg-[#FBF9F2] text-[#0A2217] px-3 py-2 text-xs font-bold">
+                        <button type="submit" class="rounded-xl gold-metallic-btn font-heading font-extrabold text-xs py-2">إضافة للبانر</button>
+                    </form>
+                    <label class="inline-flex cursor-pointer items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#042818] text-goldLight border border-goldMid/40 text-xs font-bold">
+                        <i class="fa-solid fa-folder-open"></i>
+                        <span>رفع صورة للبانر من الجهاز</span>
+                        <input type="file" accept="image/*" onchange="onImageFileCompressed(event, 'sfUrl', null, null)" class="hidden">
+                    </label>
+                    <div id="admSlidesList" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+                </div>
+            </div>
+
+            <!-- ---------------- التبويب 4: الخدمات والحجوزات والنسخ الاحتياطي ---------------- -->
+            <div id="admSec-services" class="adm-pane hidden space-y-4">
+                <form onsubmit="addServiceItem(event)" class="rounded-3xl bg-[#073B23]/90 border border-goldMid/50 p-4 sm:p-6 space-y-3 shadow-xl">
+                    <h3 class="font-heading font-black text-base sm:text-lg text-goldLight">إدارة الخدمات العقارية</h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <input type="text" id="svTitle" required placeholder="اسم الخدمة" class="rounded-xl bg-[#FBF9F2] text-[#0A2217] px-3.5 py-2 text-xs sm:text-sm font-bold">
+                        <select id="svIcon" class="rounded-xl bg-[#FBF9F2] text-[#0A2217] px-3.5 py-2 text-xs sm:text-sm font-bold">
+                            <option value="fa-house-chimney">منزل / بيع وشراء</option>
+                            <option value="fa-bullhorn">تسويق عقاري</option>
+                            <option value="fa-building-user">إدارة أملاك</option>
+                            <option value="fa-arrow-trend-up">تقييم عقاري</option>
+                            <option value="fa-handshake">استشارات استثمارية</option>
+                            <option value="fa-compass-drafting">تطوير مخططات</option>
+                        </select>
+                        <button type="submit" class="rounded-xl gold-metallic-btn font-heading font-extrabold text-xs sm:text-sm py-2">إضافة الخدمة</button>
+                    </div>
+                    <div id="admServicesList" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2"></div>
+                </form>
+
+                <!-- سجل طلبات الحجز الواردة -->
+                <div class="rounded-3xl bg-[#073B23]/90 border border-goldMid/50 p-4 sm:p-6 space-y-3 shadow-xl">
+                    <div class="flex items-center justify-between">
+                        <h3 class="font-heading font-black text-base text-goldLight">طلبات الحجز المسجلة (<span id="admBookingsCount">0</span>)</h3>
+                        <button onclick="clearBookingsLog()" class="text-xs font-bold text-red-300 underline">مسح السجل</button>
+                    </div>
+                    <div id="admBookingsList" class="space-y-2"></div>
+                </div>
+
+                <!-- تصدير واستيراد نسخة احتياطية JSON -->
+                <div class="rounded-3xl bg-[#073B23]/90 border border-goldMid/50 p-4 sm:p-6 space-y-3 shadow-xl">
+                    <h3 class="font-heading font-black text-base text-goldLight">نسخة احتياطية للبيانات (JSON)</h3>
+                    <div class="flex flex-wrap gap-2.5">
+                        <button onclick="exportJsonBackup()" class="px-4 py-2 rounded-xl gold-metallic-btn font-heading font-extrabold text-xs flex items-center gap-1.5">
+                            <i class="fa-solid fa-download"></i>
+                            <span>تصدير البيانات JSON</span>
+                        </button>
+                        <label class="cursor-pointer px-4 py-2 rounded-xl emerald-gradient-btn text-white font-heading font-extrabold text-xs flex items-center gap-1.5">
+                            <i class="fa-solid fa-file-import"></i>
+                            <span>استيراد ملف JSON</span>
+                            <input type="file" accept=".json,application/json" onchange="importJsonBackup(event)" class="hidden">
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ---------------- التبويب 5: التصميم والألوان ---------------- -->
+            <div id="admSec-design" class="adm-pane hidden">
+                <div class="rounded-3xl bg-[#073B23]/90 border border-goldMid/50 p-4 sm:p-6 space-y-5 shadow-xl">
+                    <h3 class="font-heading font-black text-base sm:text-lg text-goldLight">اختيار الثيم والألوان وإعدادات العرض</h3>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <button onclick="applyPalette('emerald-gold')" id="palCard-emerald-gold" class="p-4 rounded-2xl border-2 text-right transition space-y-1.5">
+                            <div class="flex gap-1.5">
+                                <span class="w-5 h-5 rounded-full bg-[#084C2E]"></span>
+                                <span class="w-5 h-5 rounded-full bg-[#C89F48]"></span>
+                                <span class="w-5 h-5 rounded-full bg-[#FBF9F2]"></span>
+                            </div>
+                            <p class="font-heading font-black text-sm text-white">زمردي وذهبي ملكي</p>
+                        </button>
+
+                        <button onclick="applyPalette('royal-dark')" id="palCard-royal-dark" class="p-4 rounded-2xl border-2 text-right transition space-y-1.5">
+                            <div class="flex gap-1.5">
+                                <span class="w-5 h-5 rounded-full bg-[#02120B]"></span>
+                                <span class="w-5 h-5 rounded-full bg-[#C99E3E]"></span>
+                                <span class="w-5 h-5 rounded-full bg-[#F5F2E8]"></span>
+                            </div>
+                            <p class="font-heading font-black text-sm text-white">ليلي داكن فاخر</p>
+                        </button>
+
+                        <button onclick="applyPalette('sand-classic')" id="palCard-sand-classic" class="p-4 rounded-2xl border-2 text-right transition space-y-1.5">
+                            <div class="flex gap-1.5">
+                                <span class="w-5 h-5 rounded-full bg-[#0C5535]"></span>
+                                <span class="w-5 h-5 rounded-full bg-[#B88D39]"></span>
+                                <span class="w-5 h-5 rounded-full bg-[#FFFDF8]"></span>
+                            </div>
+                            <p class="font-heading font-black text-sm text-white">كلاسيكي رملي دافئ</p>
+                        </button>
+                    </div>
+
+                    <!-- تخصيص الألوان المباشر -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 border-t border-goldMid/25">
+                        <div class="flex items-center justify-between rounded-2xl bg-[#042818] p-3.5 border border-goldMid/35">
+                            <span class="text-xs sm:text-sm font-bold text-white">اللون الأساسي (الزمردي)</span>
+                            <input type="color" id="customPrimaryColor" value="#084C2E" onchange="applyCustomColors()" class="w-10 h-10 rounded-lg cursor-pointer bg-transparent border-0">
+                        </div>
+                        <div class="flex items-center justify-between rounded-2xl bg-[#042818] p-3.5 border border-goldMid/35">
+                            <span class="text-xs sm:text-sm font-bold text-white">لون التمييز (الذهبي)</span>
+                            <input type="color" id="customAccentColor" value="#C89F48" onchange="applyCustomColors()" class="w-10 h-10 rounded-lg cursor-pointer bg-transparent border-0">
+                        </div>
+                    </div>
+
+                    <!-- نمط العرض الافتراضي -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 border-t border-goldMid/25">
+                        <div>
+                            <label class="block text-xs font-bold text-goldLight mb-1.5">وضع العرض الافتراضي للأراضي</label>
+                            <select id="defaultViewSelect" onchange="setViewMode(this.value)" class="w-full rounded-xl bg-[#FBF9F2] text-[#0A2217] px-3.5 py-2.5 text-xs sm:text-sm font-bold">
+                                <option value="cards">بطاقات</option>
+                                <option value="table">جدول</option>
+                                <option value="map">مخطط تفاعلي</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-goldLight mb-1.5">كثافة عرض البطاقات</label>
+                            <select id="cardDensitySelect" onchange="applyCardDensity(this.value)" class="w-full rounded-xl bg-[#FBF9F2] text-[#0A2217] px-3.5 py-2.5 text-xs sm:text-sm font-bold">
+                                <option value="comfortable">مريح (افتراضي)</option>
+                                <option value="compact">مدمج</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- رسالة إشعار -->
+    <div id="toastBanner" class="fixed top-20 left-1/2 -translate-x-1/2 z-[60] hidden items-center gap-2 px-4 py-2.5 rounded-2xl gold-metallic-btn font-heading font-extrabold text-xs sm:text-sm shadow-2xl">
+        <i class="fa-solid fa-circle-check"></i>
+        <span id="toastBannerText">تم الحفظ</span>
+    </div>
+
+    <!-- ==================== السكربت التفاعلي وإدارة البيانات ==================== -->
+    <script>
+        const STORAGE_KEY = 'aleem_realestate_full_v2';
+
+        const DEFAULT_DATA = {
+            palette: 'emerald-gold',
+            customPrimary: '',
+            customAccent: '',
+            viewMode: 'cards',
+            cardDensity: 'comfortable',
+            brand: {
+                companyAr: 'شركة عليم العقارية',
+                companyEn: 'Aleem Real Estate Company',
+                phone: '0554265116',
+                whatsapp: '966554265116',
+                location: 'الرياض - حي العارض',
+                license: '7200473315',
+                areas: '300 - 1,200 م²',
+                startPrice: '1,250,000 ريال',
+                heroTitle: 'استثمر بذكاء .. مع شركة عليم العقارية',
+                heroSub: 'أراضي .. مخططات .. فرص استثمارية واعدة'
+            },
+            ads: [
+                {
+                    id: 'ad-1',
+                    title: 'مخطط حي العارض - فرص سكنية وتجارية',
+                    badge: 'عرض مميز',
+                    desc: 'قطع بأطوال وشوارع متنوعة جاهزة للإفراغ الفوري في شمال الرياض.',
+                    image: 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=900&q=80'
+                },
+                {
+                    id: 'ad-2',
+                    title: 'استشارات وتقييم عقاري معتمد',
+                    badge: 'خدمات عليم',
+                    desc: 'دراسات جدوى وتقييم دقيق للأراضي والمحافظ الاستثمارية.',
+                    image: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=80'
+                }
+            ],
+            slides: [
+                {
+                    caption: 'فلل وأراضٍ استثمارية في شمال الرياض',
+                    url: 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1200&q=80'
+                },
+                {
+                    caption: 'مخططات مطورة ومكتملة الخدمات',
+                    url: 'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1200&q=80'
+                },
+                {
+                    caption: 'فرص سكنية وتجارية بمواقع مميزة',
+                    url: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80'
+                },
+                {
+                    caption: 'استثمار عقاري مضمون النمو',
+                    url: 'https://images.unsplash.com/photo-1524813686514-a57563d77965?auto=format&fit=crop&w=1200&q=80'
+                }
+            ],
+            plots: [
+                {
+                    id: 'plot-287',
+                    title: 'قطعة رقم 287',
+                    block: 'الرياض - حي العارض',
+                    usage: 'سكني',
+                    area: 450,
+                    meterPrice: 2200,
+                    totalPrice: 990000,
+                    status: 'available',
+                    facing: 'شمالية',
+                    street: '15 م',
+                    image: 'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=900&q=80',
+                    blueprint: 'https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=900&q=80',
+                    mapPos: { x: 40, y: 35, w: 155, h: 95 }
+                },
+                {
+                    id: 'plot-312',
+                    title: 'قطعة رقم 312',
+                    block: 'الرياض - حي العارض',
+                    usage: 'تجاري',
+                    area: 680,
+                    meterPrice: 2950,
+                    totalPrice: 2006000,
+                    status: 'available',
+                    facing: 'جنوبية',
+                    street: '36 م',
+                    image: 'https://images.unsplash.com/photo-1524813686514-a57563d77965?auto=format&fit=crop&w=900&q=80',
+                    blueprint: 'https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=900&q=80',
+                    mapPos: { x: 210, y: 35, w: 175, h: 95 }
+                },
+                {
+                    id: 'plot-405',
+                    title: 'قطعة رقم 405',
+                    block: 'الرياض - حي العارض',
+                    usage: 'سكني',
+                    area: 360,
+                    meterPrice: 2350,
+                    totalPrice: 846000,
+                    status: 'reserved',
+                    facing: 'شرقية',
+                    street: '20 م',
+                    image: 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=900&q=80',
+                    blueprint: 'https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=900&q=80',
+                    mapPos: { x: 400, y: 35, w: 150, h: 95 }
+                },
+                {
+                    id: 'plot-519',
+                    title: 'قطعة رقم 519',
+                    block: 'الرياض - حي العارض',
+                    usage: 'استثماري',
+                    area: 900,
+                    meterPrice: 2600,
+                    totalPrice: 2340000,
+                    status: 'available',
+                    facing: 'غربية',
+                    street: '30 م',
+                    image: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=80',
+                    blueprint: 'https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=900&q=80',
+                    mapPos: { x: 40, y: 165, w: 260, h: 100 }
+                }
+            ],
+            services: [
+                { title: 'البيع والشراء', icon: 'fa-house-chimney' },
+                { title: 'التسويق العقاري', icon: 'fa-bullhorn' },
+                { title: 'إدارة الأملاك', icon: 'fa-building-user' },
+                { title: 'التقييم العقاري', icon: 'fa-arrow-trend-up' },
+                { title: 'الإستشارات الإستثمارية', icon: 'fa-handshake' },
+                { title: 'تطوير المخططات', icon: 'fa-compass-drafting' }
+            ],
+            bookings: []
+        };
+
+        let appData = loadAppData();
+        let activeSlideIndex = 0;
+        let activePlotIdForModal = null;
+
+        function loadAppData() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) {
+                    return Object.assign({}, JSON.parse(JSON.stringify(DEFAULT_DATA)), JSON.parse(raw));
+                }
+            } catch (e) {}
+            return JSON.parse(JSON.stringify(DEFAULT_DATA));
+        }
+
+        function persistAppData() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+            } catch (e) {
+                showToast('تم التطبيق (حجم الصورة كبير للحفظ المحلي)');
+            }
+        }
+
+        function showToast(msg) {
+            const box = document.getElementById('toastBanner');
+            document.getElementById('toastBannerText').textContent = msg;
+            box.classList.remove('hidden');
+            box.classList.add('flex');
+            setTimeout(() => {
+                box.classList.add('hidden');
+                box.classList.remove('flex');
+            }, 2600);
+        }
+
+        function formatNum(num) {
+            return Number(num || 0).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+        }
+
+        // ==================== الألوان والثيمات ====================
+        function applyPalette(name) {
+            appData.palette = name;
+            appData.customPrimary = '';
+            appData.customAccent = '';
+            const root = document.documentElement;
+            ['--emerald-main', '--emerald-deep', '--emerald-light', '--gold-mid', '--gold-light', '--gold-dark'].forEach(v => root.style.removeProperty(v));
+            if (name === 'emerald-gold') {
+                root.removeAttribute('data-palette');
+            } else {
+                root.setAttribute('data-palette', name);
+            }
+            persistAppData();
+            updatePaletteSelectionUI();
+        }
+
+        function applyCustomColors() {
+            const pCol = document.getElementById('customPrimaryColor').value;
+            const aCol = document.getElementById('customAccentColor').value;
+            appData.customPrimary = pCol;
+            appData.customAccent = aCol;
+            const root = document.documentElement;
+            root.style.setProperty('--emerald-main', pCol);
+            root.style.setProperty('--gold-mid', aCol);
+            root.style.setProperty('--gold-light', aCol);
+            persistAppData();
+        }
+
+        function applyCardDensity(density) {
+            appData.cardDensity = density;
+            persistAppData();
+            renderExplorer();
+        }
+
+        function updatePaletteSelectionUI() {
+            ['emerald-gold', 'royal-dark', 'sand-classic'].forEach(p => {
+                const el = document.getElementById(`palCard-${p}`);
+                if (!el) return;
+                el.className = appData.palette === p
+                    ? 'p-4 rounded-2xl border-2 border-goldLight bg-[#0A4E31] text-right transition space-y-1.5'
+                    : 'p-4 rounded-2xl border-2 border-goldMid/25 bg-[#042818]/70 text-right transition space-y-1.5 hover:border-goldMid/60';
+            });
+            const sel = document.getElementById('defaultViewSelect');
+            if (sel) sel.value = appData.viewMode;
+            const den = document.getElementById('cardDensitySelect');
+            if (den) den.value = appData.cardDensity || 'comfortable';
+        }
+
+        // ==================== النصوص والبيانات ====================
+        function renderBrandDetails() {
+            const b = appData.brand;
+            document.title = `${b.companyAr} | ${b.companyEn}`;
+            document.getElementById('headerBrandAr').textContent = b.companyAr;
+            document.getElementById('headerBrandEn').textContent = b.companyEn;
+            document.getElementById('drawerCompanyAr').textContent = b.companyAr;
+            document.getElementById('drawerCompanyEn').textContent = b.companyEn;
+
+            document.getElementById('heroHeadline').textContent = b.heroTitle;
+            document.getElementById('heroSubheadline').textContent = b.heroSub;
+            document.getElementById('heroPhoneNumber').textContent = b.phone;
+            document.getElementById('servicesBarPhone').textContent = b.phone;
+            document.querySelectorAll('.drawer-phone-text').forEach(el => el.textContent = b.phone);
+
+            document.getElementById('metaLocationVal').textContent = b.location;
+            document.getElementById('metaLicenseVal').textContent = b.license;
+            document.getElementById('metaAreasVal').textContent = b.areas;
+            document.getElementById('metaStartPriceVal').textContent = b.startPrice;
+
+            const waUrl = `https://wa.me/${b.whatsapp}?text=${encodeURIComponent(`السلام عليكم ${b.companyAr}، أرغب بالاستفسار عن الأراضي والمخططات المتاحة.`)}`;
+            document.getElementById('heroContactPill').href = waUrl;
+            document.getElementById('servicesWaBar').href = waUrl;
+            document.getElementById('drawerWaLink').href = waUrl;
+
+            document.getElementById('navCallBtn').href = `tel:${b.phone}`;
+            document.getElementById('drawerCallLink').href = `tel:${b.phone}`;
+            document.getElementById('heroDirectCallBadge').href = `tel:${b.phone}`;
+        }
+
+        // ==================== الإعلانات المميزة في الرئيسية ====================
+        function renderFeaturedAds() {
+            const grid = document.getElementById('featuredAdsGrid');
+            const sec = document.getElementById('featured-ads-section');
+            grid.innerHTML = '';
+
+            if (!appData.ads || !appData.ads.length) {
+                sec.classList.add('hidden');
+                return;
+            }
+            sec.classList.remove('hidden');
+
+            appData.ads.forEach(ad => {
+                const waAd = `https://wa.me/${appData.brand.whatsapp}?text=${encodeURIComponent(`السلام عليكم ${appData.brand.companyAr}، أستفسر عن الإعلان: ${ad.title}`)}`;
+                const card = document.createElement('div');
+                card.className = 'rounded-2xl bg-[var(--cream-card)] text-[var(--card-text)] border border-goldMid/65 overflow-hidden shadow-lg flex flex-col justify-between';
+                card.innerHTML = `
+                    <div>
+                        <div class="relative h-36 w-full bg-[#052B1A]">
+                            <img src="${ad.image}" alt="${ad.title}" class="w-full h-full object-cover">
+                            ${ad.badge ? `<span class="absolute top-2.5 right-2.5 px-2.5 py-0.5 rounded-full gold-metallic-btn text-[11px] font-black">${ad.badge}</span>` : ''}
+                        </div>
+                        <div class="p-3.5 space-y-1">
+                            <h3 class="font-heading font-black text-sm sm:text-base text-[#062618]">${ad.title}</h3>
+                            <p class="text-xs font-bold text-[var(--card-subtext)] leading-relaxed">${ad.desc}</p>
+                        </div>
+                    </div>
+                    <div class="px-3.5 pb-3.5">
+                        <a href="${waAd}" target="_blank" class="w-full py-2 px-3 rounded-xl emerald-gradient-btn text-white font-heading font-extrabold text-xs flex items-center justify-center gap-1.5">
+                            <i class="fa-brands fa-whatsapp text-[#4ADE80] text-sm"></i>
+                            <span>تواصل بخصوص الإعلان</span>
+                        </a>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        // ==================== سلايدر الواجهة ====================
+        function renderHeroSlider() {
+            if (!appData.slides.length) return;
+            if (activeSlideIndex >= appData.slides.length) activeSlideIndex = 0;
+            const slide = appData.slides[activeSlideIndex];
+            document.getElementById('heroSlideImg').src = slide.url;
+            document.getElementById('heroSlideImg').alt = slide.caption || appData.brand.companyAr;
+
+            const dots = document.getElementById('heroDotsContainer');
+            dots.innerHTML = '';
+            appData.slides.forEach((_, i) => {
+                const b = document.createElement('button');
+                b.type = 'button';
+                b.onclick = () => { activeSlideIndex = i; renderHeroSlider(); };
+                b.className = i === activeSlideIndex
+                    ? 'w-3 h-3 rounded-full bg-goldLight ring-2 ring-goldMid transition'
+                    : 'w-2.5 h-2.5 rounded-full bg-white/45 hover:bg-white/75 transition';
+                dots.appendChild(b);
+            });
+        }
+
+        function nextHeroSlide() {
+            if (!appData.slides.length) return;
+            activeSlideIndex = (activeSlideIndex + 1) % appData.slides.length;
+            renderHeroSlider();
+        }
+
+        function prevHeroSlide() {
+            if (!appData.slides.length) return;
+            activeSlideIndex = (activeSlideIndex - 1 + appData.slides.length) % appData.slides.length;
+            renderHeroSlider();
+        }
+
+        // ==================== مستكشف الأراضي ====================
+        function setViewMode(mode) {
+            appData.viewMode = mode;
+            persistAppData();
+            updateViewModeButtons();
+            renderExplorer();
+        }
+
+        function updateViewModeButtons() {
+            ['cards', 'table', 'map'].forEach(m => {
+                const btn = document.getElementById(`modeBtn-${m}`);
+                if (!btn) return;
+                btn.className = appData.viewMode === m
+                    ? 'py-2.5 px-3 rounded-xl gold-metallic-btn font-heading font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 transition active:scale-95'
+                    : 'py-2.5 px-3 rounded-xl bg-[var(--cream-card)] text-[var(--card-text)] hover:brightness-95 border border-goldMid/50 font-heading font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-sm transition active:scale-95';
+            });
+        }
+
+        function getFilteredPlots() {
+            const q = (document.getElementById('plotSearchInput')?.value || '').trim().toLowerCase();
+            const usage = document.getElementById('filterUsage')?.value || 'all';
+            const status = document.getElementById('filterStatus')?.value || 'all';
+            const sort = document.getElementById('filterSort')?.value || 'price-asc';
+
+            let list = appData.plots.filter(p => {
+                const matchSearch = !q ||
+                    p.title.toLowerCase().includes(q) ||
+                    p.block.toLowerCase().includes(q) ||
+                    p.facing.toLowerCase().includes(q) ||
+                    String(p.area).includes(q);
+                const matchUsage = usage === 'all' || p.usage === usage;
+                const matchStatus = status === 'all' || p.status === status;
+                return matchSearch && matchUsage && matchStatus;
+            });
+
+            if (sort === 'price-asc') list.sort((a, b) => a.totalPrice - b.totalPrice);
+            if (sort === 'price-desc') list.sort((a, b) => b.totalPrice - a.totalPrice);
+            if (sort === 'area-desc') list.sort((a, b) => b.area - a.area);
+            if (sort === 'number-asc') list.sort((a, b) => a.title.localeCompare(b.title, 'ar'));
+
+            return list;
+        }
+
+        function renderExplorer() {
+            const list = getFilteredPlots();
+            const box = document.getElementById('plotsDisplayArea');
+            box.innerHTML = '';
+
+            if (!list.length) {
+                box.innerHTML = `<div class="rounded-2xl bg-[#073B23]/80 border border-goldMid/40 p-6 text-center text-sm font-bold text-goldLight">لا توجد قطع مطابقة للفلاتر المحددة.</div>`;
+                return;
+            }
+
+            if (appData.viewMode === 'table') renderPlotsAsTable(box, list);
+            else if (appData.viewMode === 'map') renderPlotsAsMap(box, list);
+            else renderPlotsAsCards(box, list);
+        }
+
+        function renderPlotsAsCards(container, plots) {
+            const compact = appData.cardDensity === 'compact';
+            plots.forEach(plot => {
+                const meterVal = plot.meterPrice || Math.round(plot.totalPrice / (plot.area || 1));
+                const stLabel = plot.status === 'available' ? 'متاح' : (plot.status === 'reserved' ? 'محجوز' : 'مباع');
+                const stColor = plot.status === 'available' ? 'bg-[#2E7D32]' : (plot.status === 'reserved' ? 'bg-amber-600' : 'bg-red-700');
+                const waMsg = encodeURIComponent(`السلام عليكم ${appData.brand.companyAr}، أرغب بحجز ${plot.title} (${plot.area} م²) بإجمالي ${formatNum(plot.totalPrice)} ريال.`);
+
+                const card = document.createElement('div');
+                card.className = `rounded-3xl bg-[var(--cream-card)] text-[var(--card-text)] border-2 border-goldMid/65 ${compact ? 'p-2.5' : 'p-3 sm:p-4'} shadow-xl`;
+                card.innerHTML = `
+                    <div class="grid grid-cols-1 sm:grid-cols-12 gap-3.5 items-center">
+                        <div class="sm:col-span-5 relative ${compact ? 'h-36 sm:h-40' : 'h-44 sm:h-48'} rounded-2xl overflow-hidden border border-goldMid/40 bg-[#084C2E]">
+                            <img src="${plot.image}" alt="${plot.title}" class="w-full h-full object-cover">
+                            <span class="absolute top-2.5 left-2.5 px-3.5 py-1 rounded-full ${stColor} text-white font-heading font-extrabold text-xs shadow">${stLabel}</span>
+                            <button type="button" onclick="openPlotDetailsModal('${plot.id}', true)" class="absolute bottom-2.5 left-2.5 px-3 py-1.5 rounded-xl bg-white/95 hover:bg-white text-[#0A2217] font-bold text-xs shadow flex items-center gap-1.5 transition">
+                                <i class="fa-solid fa-map text-[#084C2E]"></i>
+                                <span>عرض المخطط</span>
+                            </button>
+                        </div>
+
+                        <div class="sm:col-span-7 space-y-2">
+                            <div class="flex items-center justify-between gap-2">
+                                <h3 class="font-heading font-black text-xl sm:text-2xl text-[#062618]">${plot.title}</h3>
+                                <span class="px-2.5 py-0.5 rounded-lg bg-[#084C2E]/10 text-[#084C2E] font-bold text-xs">${plot.usage}</span>
+                            </div>
+
+                            <div class="space-y-1 text-xs sm:text-sm font-bold text-[var(--card-subtext)]">
+                                <div class="flex items-center gap-2">
+                                    <i class="fa-solid fa-up-right-and-down-left-from-center text-[#084C2E] text-xs"></i>
+                                    <span>المساحة: <strong class="font-black text-[#062618]">${formatNum(plot.area)} م²</strong></span>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <i class="fa-solid fa-coins text-goldDark text-xs"></i>
+                                    <span>سعر المتر: <strong class="font-black text-[#062618]">${formatNum(meterVal)} ريال</strong></span>
+                                </div>
+                            </div>
+
+                            <div class="w-full py-2 px-4 rounded-xl gold-metallic-btn text-center font-heading font-black text-base sm:text-lg text-[#072417]">
+                                الإجمالي: ${formatNum(plot.totalPrice)} ريال
+                            </div>
+
+                            <div class="flex items-center gap-1.5 text-xs font-bold text-[var(--card-subtext)]">
+                                <i class="fa-solid fa-road text-[#084C2E]"></i>
+                                <span>الواجهة: ${plot.facing} | عرض الشارع: ${plot.street}</span>
+                            </div>
+
+                            <div class="grid grid-cols-12 gap-2 pt-1">
+                                <button type="button" onclick="openPlotDetailsModal('${plot.id}', false)" class="col-span-5 py-2.5 px-2.5 rounded-xl bg-[#F3EFE2] hover:bg-[#E7E0CC] text-[#083B24] border border-goldMid/55 font-heading font-extrabold text-xs flex items-center justify-center gap-1 transition">
+                                    <span>تفاصيل القطعة</span>
+                                    <i class="fa-solid fa-chevron-left text-[10px]"></i>
+                                </button>
+                                <a href="https://wa.me/${appData.brand.whatsapp}?text=${waMsg}" target="_blank" class="col-span-7 py-2.5 px-3 rounded-xl emerald-gradient-btn text-white font-heading font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 transition active:scale-[0.98]">
+                                    <i class="fa-brands fa-whatsapp text-[#4ADE80] text-base"></i>
+                                    <span>احجز الآن عبر واتساب</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function renderPlotsAsTable(container, plots) {
+            const box = document.createElement('div');
+            box.className = 'rounded-2xl bg-[var(--cream-card)] text-[var(--card-text)] border-2 border-goldMid/60 overflow-x-auto shadow-xl';
+            const rows = plots.map(p => {
+                const st = p.status === 'available' ? 'متاح' : (p.status === 'reserved' ? 'محجوز' : 'مباع');
+                return `
+                    <tr class="border-b border-goldMid/25 hover:bg-[#F1ECE0]">
+                        <td class="p-3 font-heading font-black text-xs sm:text-sm">${p.title}</td>
+                        <td class="p-3 text-xs font-bold">${p.area} م²</td>
+                        <td class="p-3 text-xs font-bold">${p.usage}</td>
+                        <td class="p-3 font-heading font-black text-xs sm:text-sm text-[#084C2E]">${formatNum(p.totalPrice)} ريال</td>
+                        <td class="p-3 text-xs font-extrabold">${st}</td>
+                        <td class="p-3"><button onclick="openPlotDetailsModal('${p.id}', false)" class="px-3 py-1.5 rounded-lg emerald-gradient-btn text-white text-xs font-bold">التفاصيل</button></td>
+                    </tr>
+                `;
+            }).join('');
+            box.innerHTML = `<table class="w-full text-right whitespace-nowrap"><thead class="bg-[#084C2E] text-goldLight text-xs font-heading font-extrabold"><tr><th class="p-3">القطعة</th><th class="p-3">المساحة</th><th class="p-3">الاستخدام</th><th class="p-3">الإجمالي</th><th class="p-3">الحالة</th><th class="p-3">إجراء</th></tr></thead><tbody>${rows}</tbody></table>`;
+            container.appendChild(box);
+        }
+
+        function renderPlotsAsMap(container, plots) {
+            const matched = new Set(plots.map(p => p.id));
+            const box = document.createElement('div');
+            box.className = 'rounded-3xl bg-[#063621] border-2 border-goldMid/60 p-4 space-y-3 shadow-xl';
+            let cells = '';
+            appData.plots.forEach((p, idx) => {
+                const pos = p.mapPos || { x: 35 + (idx % 3) * 185, y: 35 + Math.floor(idx / 3) * 125, w: 165, h: 95 };
+                const active = matched.has(p.id);
+                const strokeCol = p.status === 'available' ? '#4ADE80' : (p.status === 'reserved' ? '#FBBF24' : '#F87171');
+                cells += `
+                    <g class="plot-svg-cell" onclick="openPlotDetailsModal('${p.id}', true)" opacity="${active ? '1' : '0.25'}">
+                        <rect x="${pos.x}" y="${pos.y}" width="${pos.w}" height="${pos.h}" rx="10" fill="#0B5334" stroke="${strokeCol}" stroke-width="2.5"/>
+                        <text x="${pos.x + pos.w / 2}" y="${pos.y + pos.h / 2 - 4}" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="bold">${p.title}</text>
+                        <text x="${pos.x + pos.w / 2}" y="${pos.y + pos.h / 2 + 15}" text-anchor="middle" fill="#E8CB85" font-size="11" font-weight="bold">${p.area} م² • ${formatNum(p.totalPrice)}</text>
+                    </g>
+                `;
+            });
+            box.innerHTML = `
+                <div class="flex items-center justify-between text-xs font-bold text-goldLight">
+                    <span>اضغط على أي قطعة في المخطط لفتح التفاصيل والكروكي</span>
+                    <span>● متاح</span>
+                </div>
+                <svg viewBox="0 0 600 300" class="w-full h-auto rounded-2xl bg-[#031F12] border border-goldMid/30">
+                    <rect x="30" y="138" width="540" height="18" rx="4" fill="#0E6840" opacity="0.5"/>
+                    <text x="300" y="151" text-anchor="middle" fill="#E8CB85" font-size="10" font-weight="bold">شارع المخطط الرئيسي</text>
+                    ${cells}
+                </svg>
+            `;
+            container.appendChild(box);
+        }
+
+        // ==================== تفاصيل القطعة وحاسبة الضريبة 5% ====================
+        function openPlotDetailsModal(plotId, showKroki = false) {
+            const plot = appData.plots.find(p => p.id === plotId);
+            if (!plot) return;
+            activePlotIdForModal = plot.id;
+
+            const meterVal = plot.meterPrice || Math.round(plot.totalPrice / (plot.area || 1));
+            const taxVal = Math.round(plot.totalPrice * 0.05);
+            const grandVal = plot.totalPrice + taxVal;
+
+            document.getElementById('pmBlockLabel').textContent = plot.block;
+            document.getElementById('pmTitle').textContent = plot.title;
+            document.getElementById('pmImg').src = plot.image;
+            document.getElementById('pmBlueprintImg').src = plot.blueprint || plot.image;
+
+            const badge = document.getElementById('pmStatusBadge');
+            badge.textContent = plot.status === 'available' ? 'متاح' : (plot.status === 'reserved' ? 'محجوز' : 'مباع');
+            badge.className = `absolute top-3 right-3 px-3 py-1 rounded-full text-xs font-extrabold text-white shadow ${plot.status === 'available' ? 'bg-[#2E7D32]' : (plot.status === 'reserved' ? 'bg-amber-600' : 'bg-red-700')}`;
+
+            document.getElementById('pmArea').textContent = `${formatNum(plot.area)} م²`;
+            document.getElementById('pmMeterPrice').textContent = `${formatNum(meterVal)} ريال`;
+            document.getElementById('pmTotalPrice').textContent = `${formatNum(plot.totalPrice)} ريال`;
+            document.getElementById('pmCalcBase').textContent = `${formatNum(plot.totalPrice)} ريال`;
+            document.getElementById('pmCalcTax').textContent = `${formatNum(taxVal)} ريال`;
+            document.getElementById('pmCalcGrand').textContent = `${formatNum(grandVal)} ريال`;
+
+            document.getElementById('pmKrokiStreet').textContent = `الواجهة: ${plot.facing} | عرض الشارع: ${plot.street}`;
+            document.getElementById('pmSvgPlotCode').textContent = plot.title;
+            document.getElementById('pmSvgPlotArea').textContent = `${formatNum(plot.area)} م²`;
+            document.getElementById('pmSvgStreetText').textContent = `شارع بعرض ${plot.street} • واجهة ${plot.facing}`;
+
+            const krokiBox = document.getElementById('pmKrokiBox');
+            if (showKroki) krokiBox.classList.remove('hidden');
+            else krokiBox.classList.add('hidden');
+
+            const waMsg = encodeURIComponent(`السلام عليكم ${appData.brand.companyAr}، أستفسر عن ${plot.title} (${plot.area} م²) بإجمالي ${formatNum(plot.totalPrice)} ريال.`);
+            document.getElementById('pmWaDirectBtn').href = `https://wa.me/${appData.brand.whatsapp}?text=${waMsg}`;
+
+            const modal = document.getElementById('plotModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function toggleModalKroki() {
+            document.getElementById('pmKrokiBox').classList.toggle('hidden');
+        }
+
+        function closePlotModal() {
+            const modal = document.getElementById('plotModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function submitPlotReservation(e) {
+            e.preventDefault();
+            const plot = appData.plots.find(p => p.id === activePlotIdForModal);
+            const name = document.getElementById('resNameInput').value.trim();
+            const phone = document.getElementById('resPhoneInput').value.trim();
+
+            appData.bookings.unshift({
+                id: 'bk-' + Date.now(),
+                name,
+                phone,
+                plotTitle: plot ? plot.title : 'قطعة عقارية',
+                price: plot ? formatNum(plot.totalPrice) + ' ريال' : '',
+                date: new Date().toLocaleDateString('ar-SA')
+            });
+            persistAppData();
+            closePlotModal();
+            e.target.reset();
+            showToast('تم تسجيل طلب الحجز بنجاح!');
+        }
+
+        // ==================== الخدمات العقارية ====================
+        function renderServicesGrid() {
+            const grid = document.getElementById('servicesGrid');
+            grid.innerHTML = '';
+            appData.services.forEach(srv => {
+                const msg = encodeURIComponent(`السلام عليكم ${appData.brand.companyAr}، أرغب بطلب خدمة: ${srv.title}`);
+                const a = document.createElement('a');
+                a.href = `https://wa.me/${appData.brand.whatsapp}?text=${msg}`;
+                a.target = '_blank';
+                a.className = 'service-card-box rounded-2xl py-3.5 px-3 flex flex-col items-center justify-center gap-2 text-center';
+                a.innerHTML = `
+                    <i class="fa-solid ${srv.icon} text-goldLight text-2xl sm:text-3xl"></i>
+                    <span class="font-heading font-extrabold text-xs sm:text-sm text-white leading-snug">${srv.title}</span>
+                `;
+                grid.appendChild(a);
+            });
+        }
+
+        // ==================== لوحة التحكم وإدارتها ====================
+        function openAdminPanel(tab = 'ads') {
+            populateBrandInputs();
+            renderAdminAds();
+            renderAdminPlots();
+            renderAdminSlides();
+            renderAdminServices();
+            renderAdminBookings();
+            updatePaletteSelectionUI();
+            switchAdminTab(tab);
+            document.getElementById('adminModal').classList.remove('hidden');
+        }
+
+        function closeAdminPanel() {
+            document.getElementById('adminModal').classList.add('hidden');
+            renderBrandDetails();
+            renderFeaturedAds();
+            renderHeroSlider();
+            renderExplorer();
+            renderServicesGrid();
+        }
+
+        function switchAdminTab(tabName) {
+            document.querySelectorAll('.adm-pane').forEach(p => p.classList.add('hidden'));
+            document.getElementById(`admSec-${tabName}`).classList.remove('hidden');
+
+            ['ads', 'plots', 'texts', 'services', 'design'].forEach(t => {
+                const btn = document.getElementById(`admBtn-${t}`);
+                if (!btn) return;
+                btn.className = t === tabName
+                    ? 'px-3.5 py-2 rounded-xl gold-metallic-btn font-heading font-extrabold text-xs sm:text-sm whitespace-nowrap transition'
+                    : 'px-3.5 py-2 rounded-xl bg-[#073B23] text-[#D8ECE2] border border-goldMid/35 font-heading font-bold text-xs sm:text-sm whitespace-nowrap transition';
+            });
+        }
+
+        // ضغط ورفع الصور
+        function onImageFileCompressed(e, inputId, wrapId, imgId) {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = ev => {
+                const img = new Image();
+                img.onload = () => {
+                    const canvas = document.createElement('canvas');
+                    const maxW = 800;
+                    const scale = img.width > maxW ? maxW / img.width : 1;
+                    canvas.width = img.width * scale;
+                    canvas.height = img.height * scale;
+                    canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+                    const dataUrl = canvas.toDataURL('image/jpeg', 0.78);
+                    document.getElementById(inputId).value = dataUrl;
+                    if (wrapId && imgId) syncPreviewBox(inputId, wrapId, imgId);
+                };
+                img.src = ev.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function syncPreviewBox(inputId, wrapId, imgId) {
+            const val = document.getElementById(inputId).value.trim();
+            const wrap = document.getElementById(wrapId);
+            const img = document.getElementById(imgId);
+            if (val) {
+                img.src = val;
+                wrap.classList.remove('hidden');
+            } else {
+                wrap.classList.add('hidden');
+            }
+        }
+
+        // إدارة الإعلانات
+        function saveAdForm(e) {
+            e.preventDefault();
+            const editId = document.getElementById('afId').value;
+            const item = {
+                id: editId || 'ad-' + Date.now(),
+                title: document.getElementById('afTitle').value.trim(),
+                badge: document.getElementById('afBadge').value.trim() || 'جديد',
+                desc: document.getElementById('afDesc').value.trim(),
+                image: document.getElementById('afImgUrl').value.trim() || appData.slides[0].url
+            };
+
+            if (editId) {
+                const idx = appData.ads.findIndex(a => a.id === editId);
+                if (idx !== -1) appData.ads[idx] = item;
+                showToast('تم تحديث الإعلان');
+            } else {
+                appData.ads.unshift(item);
+                showToast('تم نشر الإعلان في الرئيسية');
+            }
+            persistAppData();
+            resetAdForm();
+            renderAdminAds();
+            renderFeaturedAds();
+        }
+
+        function editAdItem(id) {
+            const a = appData.ads.find(x => x.id === id);
+            if (!a) return;
+            document.getElementById('afId').value = a.id;
+            document.getElementById('afTitle').value = a.title;
+            document.getElementById('afBadge').value = a.badge || '';
+            document.getElementById('afDesc').value = a.desc;
+            document.getElementById('afImgUrl').value = a.image || '';
+            syncPreviewBox('afImgUrl', 'afPreviewWrap', 'afPreviewImg');
+            document.getElementById('adFormHeading').textContent = `تعديل الإعلان: ${a.title}`;
+            document.getElementById('cancelAdEdit').classList.remove('hidden');
+        }
+
+        function resetAdForm() {
+            document.getElementById('afId').value = '';
+            document.getElementById('afTitle').value = '';
+            document.getElementById('afBadge').value = '';
+            document.getElementById('afDesc').value = '';
+            document.getElementById('afImgUrl').value = '';
+            document.getElementById('afPreviewWrap').classList.add('hidden');
+            document.getElementById('adFormHeading').textContent = 'إضافة إعلان أو عرض مميز بالصور';
+            document.getElementById('cancelAdEdit').classList.add('hidden');
+        }
+
+        function deleteAdItem(id) {
+            appData.ads = appData.ads.filter(a => a.id !== id);
+            persistAppData();
+            renderAdminAds();
+            renderFeaturedAds();
+            showToast('تم حذف الإعلان');
+        }
+
+        function renderAdminAds() {
+            const list = document.getElementById('admAdsList');
+            document.getElementById('admAdsCount').textContent = appData.ads.length;
+            list.innerHTML = '';
+            appData.ads.forEach(a => {
+                const row = document.createElement('div');
+                row.className = 'rounded-2xl bg-[#042818] border border-goldMid/35 p-3 flex items-center justify-between gap-2';
+                row.innerHTML = `
+                    <div class="flex items-center gap-3">
+                        <img src="${a.image}" class="w-14 h-12 rounded-xl object-cover border border-goldMid/40 shrink-0">
+                        <div>
+                            <p class="font-heading font-bold text-sm text-white">${a.title}</p>
+                            <p class="text-xs text-goldLight">${a.desc}</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-1.5">
+                        <button onclick="editAdItem('${a.id}')" class="w-8 h-8 rounded-lg bg-amber-500/20 text-goldLight flex items-center justify-center"><i class="fa-solid fa-pen text-xs"></i></button>
+                        <button onclick="deleteAdItem('${a.id}')" class="w-8 h-8 rounded-lg bg-red-500/20 text-red-300 flex items-center justify-center"><i class="fa-solid fa-trash text-xs"></i></button>
+                    </div>
+                `;
+                list.appendChild(row);
+            });
+        }
+
+        // إدارة الأراضي والمخططات
+        function autoCalcPlotPrice(source) {
+            const areaEl = document.getElementById('pfArea');
+            const meterEl = document.getElementById('pfMeterPrice');
+            const totalEl = document.getElementById('pfPrice');
+            const area = Number(areaEl.value || 0);
+            if (!area) return;
+
+            if (source === 'meter' || source === 'area') {
+                const meter = Number(meterEl.value || 0);
+                if (meter > 0) totalEl.value = Math.round(area * meter);
+            } else if (source === 'total') {
+                const total = Number(totalEl.value || 0);
+                if (total > 0) meterEl.value = Math.round(total / area);
+            }
+        }
+
+        function savePlotForm(e) {
+            e.preventDefault();
+            const editId = document.getElementById('pfId').value;
+            const area = Number(document.getElementById('pfArea').value);
+            const totalPrice = Number(document.getElementById('pfPrice').value);
+            const meterPrice = Number(document.getElementById('pfMeterPrice').value) || Math.round(totalPrice / (area || 1));
+            const image = document.getElementById('pfImgUrl').value.trim() || appData.slides[0].url;
+            const blueprint = document.getElementById('pfBlueprintUrl').value.trim() || image;
+
+            const item = {
+                id: editId || 'plot-' + Date.now(),
+                title: document.getElementById('pfTitle').value.trim(),
+                block: document.getElementById('pfBlock').value.trim(),
+                usage: document.getElementById('pfUsage').value,
+                area,
+                meterPrice,
+                totalPrice,
+                status: document.getElementById('pfStatus').value,
+                facing: document.getElementById('pfFacing').value.trim(),
+                street: document.getElementById('pfStreet').value.trim(),
+                image,
+                blueprint
+            };
+
+            if (editId) {
+                const idx = appData.plots.findIndex(p => p.id === editId);
+                if (idx !== -1) {
+                    item.mapPos = appData.plots[idx].mapPos;
+                    appData.plots[idx] = item;
+                }
+                showToast('تم تحديث بيانات القطعة');
+            } else {
+                appData.plots.unshift(item);
+                showToast('تمت إضافة القطعة الجديدة');
+            }
+            persistAppData();
+            resetPlotForm();
+            renderAdminPlots();
+            renderExplorer();
+        }
+
+        function editPlotItem(id) {
+            const p = appData.plots.find(x => x.id === id);
+            if (!p) return;
+            document.getElementById('pfId').value = p.id;
+            document.getElementById('pfTitle').value = p.title;
+            document.getElementById('pfBlock').value = p.block;
+            document.getElementById('pfUsage').value = p.usage;
+            document.getElementById('pfArea').value = p.area;
+            document.getElementById('pfMeterPrice').value = p.meterPrice || Math.round(p.totalPrice / (p.area || 1));
+            document.getElementById('pfPrice').value = p.totalPrice;
+            document.getElementById('pfStatus').value = p.status;
+            document.getElementById('pfFacing').value = p.facing;
+            document.getElementById('pfStreet').value = p.street;
+            document.getElementById('pfImgUrl').value = p.image || '';
+            document.getElementById('pfBlueprintUrl').value = p.blueprint || '';
+            syncPreviewBox('pfImgUrl', 'pfPreviewWrap', 'pfPreviewImg');
+            syncPreviewBox('pfBlueprintUrl', 'pfBpPreviewWrap', 'pfBpPreviewImg');
+            document.getElementById('plotFormHeading').textContent = `تعديل: ${p.title}`;
+            document.getElementById('cancelPlotEdit').classList.remove('hidden');
+        }
+
+        function resetPlotForm() {
+            document.getElementById('pfId').value = '';
+            document.getElementById('pfTitle').value = '';
+            document.getElementById('pfArea').value = '';
+            document.getElementById('pfMeterPrice').value = '';
+            document.getElementById('pfPrice').value = '';
+            document.getElementById('pfFacing').value = '';
+            document.getElementById('pfStreet').value = '';
+            document.getElementById('pfImgUrl').value = '';
+            document.getElementById('pfBlueprintUrl').value = '';
+            document.getElementById('pfPreviewWrap').classList.add('hidden');
+            document.getElementById('pfBpPreviewWrap').classList.add('hidden');
+            document.getElementById('plotFormHeading').textContent = 'إضافة أو تعديل قطعة أرض ومخططها';
+            document.getElementById('cancelPlotEdit').classList.add('hidden');
+        }
+
+        function deletePlotItem(id) {
+            appData.plots = appData.plots.filter(p => p.id !== id);
+            persistAppData();
+            renderAdminPlots();
+            renderExplorer();
+            showToast('تم حذف القطعة');
+        }
+
+        function renderAdminPlots() {
+            const box = document.getElementById('admPlotsList');
+            document.getElementById('admPlotsCountBadge').textContent = appData.plots.length;
+            box.innerHTML = '';
+            appData.plots.forEach(p => {
+                const row = document.createElement('div');
+                row.className = 'rounded-2xl bg-[#042818] border border-goldMid/35 p-3 flex items-center justify-between gap-2';
+                row.innerHTML = `
+                    <div class="flex items-center gap-3">
+                        <img src="${p.image}" class="w-12 h-12 rounded-xl object-cover border border-goldMid/40 shrink-0">
+                        <div>
+                            <p class="font-heading font-bold text-sm text-white">${p.title}</p>
+                            <p class="text-xs text-goldLight">${p.area} م² • ${formatNum(p.totalPrice)} ريال</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-1.5">
+                        <button onclick="editPlotItem('${p.id}')" class="w-8 h-8 rounded-lg bg-amber-500/20 text-goldLight flex items-center justify-center"><i class="fa-solid fa-pen text-xs"></i></button>
+                        <button onclick="deletePlotItem('${p.id}')" class="w-8 h-8 rounded-lg bg-red-500/20 text-red-300 flex items-center justify-center"><i class="fa-solid fa-trash text-xs"></i></button>
+                    </div>
+                `;
+                box.appendChild(row);
+            });
+        }
+
+        // إدارة النصوص والبانر
+        function populateBrandInputs() {
+            const b = appData.brand;
+            document.getElementById('bfCompanyAr').value = b.companyAr;
+            document.getElementById('bfCompanyEn').value = b.companyEn;
+            document.getElementById('bfPhone').value = b.phone;
+            document.getElementById('bfWhatsapp').value = b.whatsapp;
+            document.getElementById('bfLocation').value = b.location;
+            document.getElementById('bfLicense').value = b.license;
+            document.getElementById('bfAreas').value = b.areas;
+            document.getElementById('bfStartPrice').value = b.startPrice;
+            document.getElementById('bfHeroTitle').value = b.heroTitle;
+            document.getElementById('bfHeroSub').value = b.heroSub;
+        }
+
+        function saveBrandForm(e) {
+            e.preventDefault();
+            appData.brand = {
+                companyAr: document.getElementById('bfCompanyAr').value.trim(),
+                companyEn: document.getElementById('bfCompanyEn').value.trim(),
+                phone: document.getElementById('bfPhone').value.trim(),
+                whatsapp: document.getElementById('bfWhatsapp').value.trim(),
+                location: document.getElementById('bfLocation').value.trim(),
+                license: document.getElementById('bfLicense').value.trim(),
+                areas: document.getElementById('bfAreas').value.trim(),
+                startPrice: document.getElementById('bfStartPrice').value.trim(),
+                heroTitle: document.getElementById('bfHeroTitle').value.trim(),
+                heroSub: document.getElementById('bfHeroSub').value.trim()
+            };
+            persistAppData();
+            renderBrandDetails();
+            renderFeaturedAds();
+            renderExplorer();
+            renderServicesGrid();
+            showToast('تم حفظ النصوص والبيانات');
+        }
+
+        function addHeroSlideItem(e) {
+            e.preventDefault();
+            appData.slides.push({
+                caption: document.getElementById('sfCaption').value.trim(),
+                url: document.getElementById('sfUrl').value.trim()
+            });
+            persistAppData();
+            e.target.reset();
+            renderAdminSlides();
+            renderHeroSlider();
+            showToast('تمت إضافة الصورة للبانر');
+        }
+
+        function deleteHeroSlideItem(idx) {
+            if (appData.slides.length <= 1) return;
+            appData.slides.splice(idx, 1);
+            persistAppData();
+            renderAdminSlides();
+            renderHeroSlider();
+        }
+
+        function renderAdminSlides() {
+            const box = document.getElementById('admSlidesList');
+            box.innerHTML = '';
+            appData.slides.forEach((s, idx) => {
+                const row = document.createElement('div');
+                row.className = 'rounded-2xl bg-[#042818] border border-goldMid/35 p-2.5 flex items-center justify-between gap-2';
+                row.innerHTML = `
+                    <div class="flex items-center gap-2.5">
+                        <img src="${s.url}" class="w-14 h-12 rounded-xl object-cover">
+                        <span class="text-xs font-bold text-white">${s.caption}</span>
+                    </div>
+                    <button onclick="deleteHeroSlideItem(${idx})" class="w-8 h-8 rounded-lg bg-red-500/20 text-red-300 flex items-center justify-center"><i class="fa-solid fa-trash text-xs"></i></button>
+                `;
+                box.appendChild(row);
+            });
+        }
+
+        // إدارة الخدمات والحجوزات والنسخ الاحتياطي
+        function addServiceItem(e) {
+            e.preventDefault();
+            appData.services.push({
+                title: document.getElementById('svTitle').value.trim(),
+                icon: document.getElementById('svIcon').value
+            });
+            persistAppData();
+            e.target.reset();
+            renderAdminServices();
+            renderServicesGrid();
+            showToast('تمت إضافة الخدمة');
+        }
+
+        function deleteServiceItem(idx) {
+            appData.services.splice(idx, 1);
+            persistAppData();
+            renderAdminServices();
+            renderServicesGrid();
+        }
+
+        function renderAdminServices() {
+            const box = document.getElementById('admServicesList');
+            box.innerHTML = '';
+            appData.services.forEach((srv, idx) => {
+                const row = document.createElement('div');
+                row.className = 'rounded-2xl bg-[#042818] border border-goldMid/35 p-3 flex items-center justify-between';
+                row.innerHTML = `
+                    <div class="flex items-center gap-2.5">
+                        <i class="fa-solid ${srv.icon} text-goldLight"></i>
+                        <span class="text-xs sm:text-sm font-bold text-white">${srv.title}</span>
+                    </div>
+                    <button onclick="deleteServiceItem(${idx})" class="w-8 h-8 rounded-lg bg-red-500/20 text-red-300 flex items-center justify-center"><i class="fa-solid fa-trash text-xs"></i></button>
+                `;
+                box.appendChild(row);
+            });
+        }
+
+        function renderAdminBookings() {
+            const list = document.getElementById('admBookingsList');
+            const bookings = appData.bookings || [];
+            document.getElementById('admBookingsCount').textContent = bookings.length;
+            list.innerHTML = '';
+            if (!bookings.length) {
+                list.innerHTML = `<p class="text-xs text-goldLight/80">لا توجد طلبات حجز مسجلة حالياً.</p>`;
+                return;
+            }
+            bookings.forEach(b => {
+                const row = document.createElement('div');
+                row.className = 'rounded-xl bg-[#042818] border border-goldMid/30 p-3 flex flex-wrap items-center justify-between gap-2 text-xs';
+                row.innerHTML = `
+                    <div>
+                        <strong class="text-white">${b.name}</strong> — <span class="text-goldLight" dir="ltr">${b.phone}</span>
+                        <span class="block text-[#CFE8DC] mt-0.5">${b.plotTitle} ${b.price ? '(' + b.price + ')' : ''}</span>
+                    </div>
+                    <span class="text-goldLight/75 font-bold">${b.date}</span>
+                `;
+                list.appendChild(row);
+            });
+        }
+
+        function clearBookingsLog() {
+            appData.bookings = [];
+            persistAppData();
+            renderAdminBookings();
+            showToast('تم مسح سجل الحجوزات');
+        }
+
+        function exportJsonBackup() {
+            const blob = new Blob([JSON.stringify(appData, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'aleem-realestate-backup.json';
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast('تم تصدير نسخة JSON');
+        }
+
+        function importJsonBackup(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = ev => {
+                try {
+                    const parsed = JSON.parse(ev.target.result);
+                    appData = Object.assign({}, JSON.parse(JSON.stringify(DEFAULT_DATA)), parsed);
+                    persistAppData();
+                    applyPalette(appData.palette || 'emerald-gold');
+                    openAdminPanel('ads');
+                    showToast('تم استيراد البيانات بنجاح');
+                } catch (err) {
+                    showToast('ملف JSON غير صالح');
+                }
+            };
+            reader.readAsText(file);
+        }
+
+        function resetAllToDefault() {
+            appData = JSON.parse(JSON.stringify(DEFAULT_DATA));
+            persistAppData();
+            applyPalette(appData.palette);
+            openAdminPanel('ads');
+            renderBrandDetails();
+            renderFeaturedAds();
+            renderHeroSlider();
+            renderExplorer();
+            renderServicesGrid();
+            showToast('تمت استعادة الإعدادات الافتراضية');
+        }
+
+        function toggleSideDrawer() {
+            document.getElementById('sideDrawer').classList.toggle('hidden');
+        }
+
+        // ==================== التشغيل الأولي ====================
+        window.addEventListener('DOMContentLoaded', () => {
+            applyPalette(appData.palette || 'emerald-gold');
+            if (appData.customPrimary) document.documentElement.style.setProperty('--emerald-main', appData.customPrimary);
+            if (appData.customAccent) {
+                document.documentElement.style.setProperty('--gold-mid', appData.customAccent);
+                document.documentElement.style.setProperty('--gold-light', appData.customAccent);
+            }
+            updateViewModeButtons();
+            renderBrandDetails();
+            renderFeaturedAds();
+            renderHeroSlider();
+            renderExplorer();
+            renderServicesGrid();
+        });
+    </script>
+</body>
+</html>
