@@ -461,8 +461,10 @@
             <div class="p-4 sm:p-5 space-y-4">
                 <div class="relative h-48 rounded-2xl overflow-hidden border border-goldMid/40 bg-[#052B1A]">
                     <img id="pmImg" src="" alt="صورة القطعة" class="w-full h-full object-cover">
+                    <!-- فيديو القطعة (يظهر تلقائياً عند وجود فيديو) -->
+                    <video id="pmVideo" class="hidden w-full h-full object-cover absolute inset-0" controls muted loop playsinline></video>
                     <span id="pmStatusBadge" class="absolute top-3 right-3 px-3 py-1 rounded-full text-xs font-extrabold text-white bg-emerald-600 shadow">متاح</span>
-                    <button type="button" onclick="toggleModalKroki()" class="absolute bottom-3 left-3 px-3 py-1.5 rounded-xl bg-[#042818]/90 text-goldLight border border-goldMid/60 text-xs font-extrabold flex items-center gap-1.5">
+                    <button type="button" onclick="toggleModalKroki()" class="absolute bottom-3 left-3 px-3 py-1.5 rounded-xl bg-[#042818]/90 text-goldLight border border-goldMid/60 text-xs font-extrabold flex items-center gap-1.5 z-10">
                         <i class="fa-solid fa-map"></i>
                         <span data-i18n="showBlueprintBtn">عرض المخطط / الكروكي</span>
                     </button>
@@ -911,6 +913,22 @@
                             <div id="pfBpPreviewWrap" class="hidden">
                                 <img id="pfBpPreviewImg" src="" alt="معاينة المخطط" class="h-20 w-32 object-cover rounded-xl border border-goldMid/40">
                             </div>
+                        </div>
+                    </div>
+
+                    <!-- ===== حقل فيديو القطعة الجديد (أسفل الصورة) ===== -->
+                    <div class="rounded-2xl bg-[#042818] border border-dashed border-goldMid/60 p-3 space-y-2">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="text-xs font-bold text-white">فيديو القطعة / Plot Video <span class="text-goldLight">(اختياري)</span></span>
+                            <label class="cursor-pointer px-3 py-1 rounded-xl bg-[#0E6840] text-white border border-goldMid/40 text-xs font-extrabold flex items-center gap-1.5">
+                                <i class="fa-solid fa-video"></i>
+                                <span>رفع / Upload</span>
+                                <input type="file" accept="video/*" onchange="onVideoFileSelected(event, 'pfVideoUrl', 'pfVideoPreviewWrap', 'pfVideoPreviewEl')" class="hidden">
+                            </label>
+                        </div>
+                        <input type="url" id="pfVideoUrl" oninput="syncVideoPreviewBox('pfVideoUrl', 'pfVideoPreviewWrap', 'pfVideoPreviewEl')" placeholder="رابط الفيديو (mp4 / YouTube / https://...)" class="w-full rounded-xl bg-[#FBF9F2] text-[#0A2217] px-3 py-1.5 text-xs font-semibold">
+                        <div id="pfVideoPreviewWrap" class="hidden">
+                            <video id="pfVideoPreviewEl" src="" controls muted playsinline class="h-20 w-32 object-cover rounded-xl border border-goldMid/40 bg-black"></video>
                         </div>
                     </div>
 
@@ -1420,6 +1438,7 @@
                     facingEn: 'Northern',
                     street: '15 م',
                     image: 'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=900&q=80',
+                    video: '',
                     blueprint: 'https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=900&q=80',
                     mapPos: { x: 40, y: 35, w: 155, h: 95 }
                 },
@@ -1438,6 +1457,7 @@
                     facingEn: 'Southern',
                     street: '36 م',
                     image: 'https://images.unsplash.com/photo-1524813686514-a57563d77965?auto=format&fit=crop&w=900&q=80',
+                    video: '',
                     blueprint: 'https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=900&q=80',
                     mapPos: { x: 210, y: 35, w: 175, h: 95 }
                 },
@@ -1456,6 +1476,7 @@
                     facingEn: 'Eastern',
                     street: '20 م',
                     image: 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=900&q=80',
+                    video: '',
                     blueprint: 'https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=900&q=80',
                     mapPos: { x: 400, y: 35, w: 150, h: 95 }
                 },
@@ -1474,6 +1495,7 @@
                     facingEn: 'Western',
                     street: '30 م',
                     image: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=80',
+                    video: '',
                     blueprint: 'https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=900&q=80',
                     mapPos: { x: 40, y: 165, w: 260, h: 100 }
                 }
@@ -1593,6 +1615,10 @@
                     // Ensure every ad has video property
                     if (Array.isArray(merged.ads)) {
                         merged.ads = merged.ads.map(ad => Object.assign({ video: '' }, ad));
+                    }
+                    // Ensure every plot has video property
+                    if (Array.isArray(merged.plots)) {
+                        merged.plots = merged.plots.map(p => Object.assign({ video: '' }, p));
                     }
                     return merged;
                 }
@@ -1780,7 +1806,6 @@
             if (videoSrc) {
                 const isYouTube = /youtube\.com|youtu\.be/i.test(videoSrc);
                 if (isYouTube) {
-                    // Hide image & native video, use iframe
                     imgEl.classList.add('hidden');
                     vidEl.classList.add('hidden');
                     vidEl.removeAttribute('src');
@@ -1798,7 +1823,6 @@
                     iframe.src = normalizeVideoUrl(videoSrc);
                     iframe.classList.remove('hidden');
                 } else {
-                    // Native HTML5 video (mp4/webm/data URL)
                     if (iframeEl) {
                         iframeEl.classList.add('hidden');
                         iframeEl.removeAttribute('src');
@@ -1809,7 +1833,6 @@
                     vidEl.play().catch(() => {});
                 }
             } else {
-                // No video - show image
                 if (iframeEl) {
                     iframeEl.classList.add('hidden');
                     iframeEl.removeAttribute('src');
@@ -1864,7 +1887,6 @@
             const file = event.target.files && event.target.files[0];
             if (!file) return;
 
-            // Max ~8MB to keep localStorage workable
             if (file.size > 8 * 1024 * 1024) {
                 showToast(isEn() ? 'Video too large (max 8MB)' : 'حجم الفيديو كبير (الحد 8 ميجا)');
                 event.target.value = '';
@@ -1889,7 +1911,6 @@
             if (url) {
                 const isYouTube = /youtube\.com|youtu\.be/i.test(url);
                 if (isYouTube) {
-                    // For YouTube in admin preview, show a message instead of broken video
                     wrap.innerHTML = '';
                     const msg = document.createElement('div');
                     msg.className = 'h-24 w-44 rounded-xl border border-goldMid/50 bg-black/60 flex items-center justify-center text-[10px] text-goldLight font-bold text-center p-2';
@@ -2128,6 +2149,22 @@
             document.getElementById('pmImg').src = plot.image;
             document.getElementById('pmBlueprintImg').src = plot.blueprint || plot.image;
 
+            // Toggle video vs image
+            const pmVid = document.getElementById('pmVideo');
+            const pmImg = document.getElementById('pmImg');
+            const plotVideo = (plot.video || '').trim();
+            if (plotVideo) {
+                pmImg.classList.add('hidden');
+                pmVid.src = plotVideo;
+                pmVid.classList.remove('hidden');
+                pmVid.play().catch(() => {});
+            } else {
+                pmVid.classList.add('hidden');
+                pmVid.removeAttribute('src');
+                pmVid.load();
+                pmImg.classList.remove('hidden');
+            }
+
             const badge = document.getElementById('pmStatusBadge');
             badge.textContent = plot.status === 'available' ? t('statusAvailable') : (plot.status === 'reserved' ? t('statusReserved') : t('statusSold'));
             badge.className = `absolute top-3 right-3 px-3 py-1 rounded-full text-xs font-extrabold text-white shadow ${plot.status === 'available' ? 'bg-[#2E7D32]' : (plot.status === 'reserved' ? 'bg-amber-600' : 'bg-red-700')}`;
@@ -2164,6 +2201,10 @@
             const modal = document.getElementById('plotModal');
             modal.classList.add('hidden');
             modal.classList.remove('flex');
+            const pmVid = document.getElementById('pmVideo');
+            if (pmVid) {
+                pmVid.pause();
+            }
         }
 
         function toggleModalKroki() {
@@ -2477,6 +2518,7 @@
                 facingEn: document.getElementById('pfFacingEn').value.trim(),
                 street: document.getElementById('pfStreet').value.trim(),
                 image: document.getElementById('pfImgUrl').value.trim() || 'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=900&q=80',
+                video: document.getElementById('pfVideoUrl').value.trim(),
                 blueprint: document.getElementById('pfBlueprintUrl').value.trim() || '',
                 mapPos: {
                     x: Number(document.getElementById('pfMapX').value) || 40,
@@ -2499,7 +2541,7 @@
         }
 
         function resetPlotForm() {
-            ['pfId','pfTitle','pfTitleEn','pfBlock','pfBlockEn','pfArea','pfMeterPrice','pfPrice','pfFacing','pfFacingEn','pfStreet','pfMapX','pfMapY','pfImgUrl','pfBlueprintUrl'].forEach(id => {
+            ['pfId','pfTitle','pfTitleEn','pfBlock','pfBlockEn','pfArea','pfMeterPrice','pfPrice','pfFacing','pfFacingEn','pfStreet','pfMapX','pfMapY','pfImgUrl','pfBlueprintUrl','pfVideoUrl'].forEach(id => {
                 const el = document.getElementById(id);
                 if (el) el.value = '';
             });
@@ -2507,6 +2549,9 @@
             document.getElementById('pfStatus').value = 'available';
             document.getElementById('pfPreviewWrap').classList.add('hidden');
             document.getElementById('pfBpPreviewWrap').classList.add('hidden');
+            document.getElementById('pfVideoPreviewWrap').classList.add('hidden');
+            const pfVid = document.getElementById('pfVideoPreviewEl');
+            if (pfVid) { pfVid.removeAttribute('src'); pfVid.load(); }
             document.getElementById('plotFormHeading').textContent = 'إضافة أو تعديل قطعة أرض ومخططها';
             document.getElementById('cancelPlotEdit').classList.add('hidden');
         }
@@ -2531,8 +2576,10 @@
             document.getElementById('pfMapY').value = p.mapPos?.y || '';
             document.getElementById('pfImgUrl').value = p.image || '';
             document.getElementById('pfBlueprintUrl').value = p.blueprint || '';
+            document.getElementById('pfVideoUrl').value = p.video || '';
             syncPreviewBox('pfImgUrl', 'pfPreviewWrap', 'pfPreviewImg');
             syncPreviewBox('pfBlueprintUrl', 'pfBpPreviewWrap', 'pfBpPreviewImg');
+            syncVideoPreviewBox('pfVideoUrl', 'pfVideoPreviewWrap', 'pfVideoPreviewEl');
             document.getElementById('plotFormHeading').textContent = 'تعديل القطعة';
             document.getElementById('cancelPlotEdit').classList.remove('hidden');
             document.getElementById('admSec-plots').scrollIntoView({ behavior: 'smooth' });
@@ -2556,6 +2603,7 @@
                     <div class="flex-1 min-w-0">
                         <p class="font-heading font-black text-xs sm:text-sm text-white truncate">${p.title}</p>
                         <p class="text-[10px] text-goldLight">${p.area} م² • ${formatNum(p.totalPrice)} ريال • ${p.status}</p>
+                        ${p.video ? '<span class="inline-block mt-1 px-2 py-0.5 rounded bg-emerald-700 text-[9px] font-bold text-white"><i class="fa-solid fa-video mx-1"></i>فيديو مرفق</span>' : ''}
                     </div>
                     <div class="flex flex-col gap-1">
                         <button onclick="editPlot('${p.id}')" class="px-2.5 py-1 rounded-lg gold-metallic-btn text-[10px] font-bold">تعديل</button>
@@ -2725,6 +2773,9 @@
                     if (Array.isArray(appData.ads)) {
                         appData.ads = appData.ads.map(ad => Object.assign({ video: '' }, ad));
                     }
+                    if (Array.isArray(appData.plots)) {
+                        appData.plots = appData.plots.map(p => Object.assign({ video: '' }, p));
+                    }
                     persistAppData();
                     applyTheme(appData.theme);
                     applyLanguageUI();
@@ -2749,11 +2800,9 @@
 
         // ==================== INIT ====================
         function initApp() {
-            // Load theme
             if (appData.theme && appData.theme !== 'emerald-gold') {
                 document.documentElement.setAttribute('data-theme', appData.theme);
             }
-            // Sync hero video element creation (if not present)
             if (!document.getElementById('heroSlideVideo')) {
                 const img = document.getElementById('heroSlideImg');
                 if (img) {
