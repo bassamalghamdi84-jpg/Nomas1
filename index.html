@@ -775,6 +775,26 @@
                         </div>
                     </div>
 
+                    <!-- ===== حقل الفيديو الجديد أسفل الصورة ===== -->
+                    <div class="rounded-2xl bg-[#042818] border border-dashed border-goldMid/60 p-3.5 space-y-2.5">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <span class="text-xs font-bold text-white">فيديو الإعلان / Ad Video <span class="text-goldLight">(اختياري)</span></span>
+                            <label class="cursor-pointer px-3.5 py-1.5 rounded-xl bg-[#0E6840] text-white border border-goldMid/50 text-xs font-extrabold flex items-center gap-1.5">
+                                <i class="fa-solid fa-video"></i>
+                                <span>رفع فيديو من الجهاز / Upload</span>
+                                <input type="file" accept="video/*" onchange="onVideoFileSelected(event, 'afVideoUrl', 'afVideoPreviewWrap', 'afVideoPreviewEl')" class="hidden">
+                            </label>
+                        </div>
+                        <input type="url" id="afVideoUrl" oninput="syncVideoPreviewBox('afVideoUrl', 'afVideoPreviewWrap', 'afVideoPreviewEl')" placeholder="رابط الفيديو المباشر (mp4 / YouTube / https://...)" class="w-full rounded-xl bg-[#FBF9F2] text-[#0A2217] px-3 py-2 text-xs font-semibold">
+                        <p class="text-[10px] text-goldLight/80 font-bold">
+                            <i class="fa-solid fa-circle-info mx-1"></i>
+                            يمكنك رفع فيديو قصير (يفضل أقل من 5 ميجا) أو لصق رابط يوتيوب / mp4. سيظهر الفيديو في الواجهة الرئيسية بدلاً من الصورة.
+                        </p>
+                        <div id="afVideoPreviewWrap" class="hidden">
+                            <video id="afVideoPreviewEl" src="" controls muted playsinline class="h-28 w-52 object-cover rounded-xl border border-goldMid/50 bg-black"></video>
+                        </div>
+                    </div>
+
                     <div class="flex justify-end">
                         <button type="submit" class="px-6 py-2.5 rounded-xl gold-metallic-btn font-heading font-extrabold text-xs sm:text-sm">
                             حفظ ونشر في الواجهة / Save Ad
@@ -1358,7 +1378,8 @@
                     badgeEn: 'Exclusive Opportunities',
                     desc: 'أراضي .. مخططات .. فرص استثمارية واعدة',
                     descEn: 'Land Plots .. Masterplans .. Promising Investment Opportunities',
-                    image: 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1200&q=80'
+                    image: 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1200&q=80',
+                    video: ''
                 },
                 {
                     id: 'ad-2',
@@ -1368,7 +1389,8 @@
                     badgeEn: 'Immediate Deed Transfer',
                     desc: 'قطع سكنية وتجارية بمساحات متعددة وشوارع فسيحة',
                     descEn: 'Residential & commercial plots with diverse sizes and wide avenues',
-                    image: 'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1200&q=80'
+                    image: 'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1200&q=80',
+                    video: ''
                 },
                 {
                     id: 'ad-3',
@@ -1378,7 +1400,8 @@
                     badgeEn: 'FAL Licensed',
                     desc: 'نقدم حلولاً عقارية متكاملة من التقييم حتى التطوير والبيع',
                     descEn: 'Comprehensive real estate solutions from valuation to development & sales',
-                    image: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80'
+                    image: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80',
+                    video: ''
                 }
             ],
             plots: [
@@ -1485,10 +1508,8 @@
                 }
             } catch (e) {}
 
-            // Filter timestamps older than 24 hours
             state.timestamps = state.timestamps.filter(ts => (now - ts) <= dayMs);
 
-            // Record current session visit once per browser session
             if (!sessionStorage.getItem('aleem_session_counted')) {
                 state.timestamps.push(now);
                 sessionStorage.setItem('aleem_session_counted', '1');
@@ -1566,9 +1587,14 @@
                 const raw = localStorage.getItem(STORAGE_KEY);
                 if (raw) {
                     const parsed = JSON.parse(raw);
-                    return Object.assign({}, JSON.parse(JSON.stringify(DEFAULT_DATA)), parsed, {
+                    const merged = Object.assign({}, JSON.parse(JSON.stringify(DEFAULT_DATA)), parsed, {
                         brand: Object.assign({}, DEFAULT_DATA.brand, parsed.brand || {})
                     });
+                    // Ensure every ad has video property
+                    if (Array.isArray(merged.ads)) {
+                        merged.ads = merged.ads.map(ad => Object.assign({ video: '' }, ad));
+                    }
+                    return merged;
                 }
             } catch (e) {}
             return JSON.parse(JSON.stringify(DEFAULT_DATA));
@@ -1578,7 +1604,7 @@
             try {
                 localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
             } catch (e) {
-                showToast(isEn() ? 'Applied (image too large for local cache)' : 'تم التطبيق (حجم الصورة كبير للحفظ المحلي)');
+                showToast(isEn() ? 'Applied (image/video too large for local cache)' : 'تم التطبيق (حجم الصورة/الفيديو كبير للحفظ المحلي)');
             }
             renderAdminKPIs();
         }
@@ -1738,14 +1764,63 @@
             document.getElementById('drawerCallLink').href = `tel:${b.phone}`;
         }
 
-        // ==================== HERO ADS CAROUSEL ====================
+        // ==================== HERO ADS CAROUSEL (WITH VIDEO SUPPORT) ====================
         function renderHeroSlider() {
             const slides = appData.ads && appData.ads.length ? appData.ads : DEFAULT_DATA.ads;
             if (activeSlideIndex >= slides.length) activeSlideIndex = 0;
             const slide = slides[activeSlideIndex];
             const en = isEn();
 
-            document.getElementById('heroSlideImg').src = slide.image;
+            const imgEl = document.getElementById('heroSlideImg');
+            const vidEl = document.getElementById('heroSlideVideo');
+            const iframeEl = document.getElementById('heroSlideIframe');
+
+            const videoSrc = (slide.video || '').trim();
+
+            if (videoSrc) {
+                const isYouTube = /youtube\.com|youtu\.be/i.test(videoSrc);
+                if (isYouTube) {
+                    // Hide image & native video, use iframe
+                    imgEl.classList.add('hidden');
+                    vidEl.classList.add('hidden');
+                    vidEl.removeAttribute('src');
+                    vidEl.load();
+
+                    let iframe = iframeEl;
+                    if (!iframe) {
+                        iframe = document.createElement('iframe');
+                        iframe.id = 'heroSlideIframe';
+                        iframe.className = 'w-full h-full absolute inset-0 border-0';
+                        iframe.setAttribute('allow', 'autoplay; encrypted-media; picture-in-picture');
+                        iframe.setAttribute('allowfullscreen', 'true');
+                        vidEl.parentNode.appendChild(iframe);
+                    }
+                    iframe.src = normalizeVideoUrl(videoSrc);
+                    iframe.classList.remove('hidden');
+                } else {
+                    // Native HTML5 video (mp4/webm/data URL)
+                    if (iframeEl) {
+                        iframeEl.classList.add('hidden');
+                        iframeEl.removeAttribute('src');
+                    }
+                    imgEl.classList.add('hidden');
+                    vidEl.src = videoSrc;
+                    vidEl.classList.remove('hidden');
+                    vidEl.play().catch(() => {});
+                }
+            } else {
+                // No video - show image
+                if (iframeEl) {
+                    iframeEl.classList.add('hidden');
+                    iframeEl.removeAttribute('src');
+                }
+                vidEl.classList.add('hidden');
+                vidEl.removeAttribute('src');
+                vidEl.load();
+                imgEl.classList.remove('hidden');
+                imgEl.src = slide.image;
+            }
+
             document.getElementById('heroAdBadge').textContent = en ? (slide.badgeEn || slide.badge) : slide.badge;
             document.getElementById('heroHeadline').textContent = en ? (slide.titleEn || slide.title) : slide.title;
             document.getElementById('heroSubheadline').textContent = en ? (slide.descEn || slide.desc) : slide.desc;
@@ -1763,6 +1838,15 @@
             });
         }
 
+        function normalizeVideoUrl(url) {
+            if (!url) return '';
+            const ytMatch = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/);
+            if (ytMatch) {
+                return `https://www.youtube.com/embed/${ytMatch[1]}?autoplay=1&mute=1&loop=1&playlist=${ytMatch[1]}`;
+            }
+            return url;
+        }
+
         function nextHeroSlide() {
             const len = appData.ads.length || 1;
             activeSlideIndex = (activeSlideIndex + 1) % len;
@@ -1773,6 +1857,61 @@
             const len = appData.ads.length || 1;
             activeSlideIndex = (activeSlideIndex - 1 + len) % len;
             renderHeroSlider();
+        }
+
+        // ==================== VIDEO UPLOAD & PREVIEW HELPERS ====================
+        function onVideoFileSelected(event, urlInputId, previewWrapId, previewElId) {
+            const file = event.target.files && event.target.files[0];
+            if (!file) return;
+
+            // Max ~8MB to keep localStorage workable
+            if (file.size > 8 * 1024 * 1024) {
+                showToast(isEn() ? 'Video too large (max 8MB)' : 'حجم الفيديو كبير (الحد 8 ميجا)');
+                event.target.value = '';
+                return;
+            }
+
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                document.getElementById(urlInputId).value = e.target.result;
+                syncVideoPreviewBox(urlInputId, previewWrapId, previewElId);
+                showToast(isEn() ? 'Video loaded into preview' : 'تم تحميل الفيديو في المعاينة');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function syncVideoPreviewBox(urlInputId, previewWrapId, previewElId) {
+            const url = (document.getElementById(urlInputId)?.value || '').trim();
+            const wrap = document.getElementById(previewWrapId);
+            const el = document.getElementById(previewElId);
+            if (!wrap || !el) return;
+
+            if (url) {
+                const isYouTube = /youtube\.com|youtu\.be/i.test(url);
+                if (isYouTube) {
+                    // For YouTube in admin preview, show a message instead of broken video
+                    wrap.innerHTML = '';
+                    const msg = document.createElement('div');
+                    msg.className = 'h-24 w-44 rounded-xl border border-goldMid/50 bg-black/60 flex items-center justify-center text-[10px] text-goldLight font-bold text-center p-2';
+                    msg.innerHTML = '<i class="fa-brands fa-youtube text-red-500 text-2xl"></i><br>YouTube video linked';
+                    wrap.appendChild(msg);
+                    wrap.classList.remove('hidden');
+                } else {
+                    wrap.innerHTML = '';
+                    const video = document.createElement('video');
+                    video.id = previewElId;
+                    video.src = url;
+                    video.controls = true;
+                    video.muted = true;
+                    video.playsInline = true;
+                    video.className = 'h-28 w-52 object-cover rounded-xl border border-goldMid/50 bg-black';
+                    wrap.appendChild(video);
+                    wrap.classList.remove('hidden');
+                }
+            } else {
+                wrap.innerHTML = '';
+                wrap.classList.add('hidden');
+            }
         }
 
         // ==================== LAND PLOT EXPLORER ====================
@@ -2000,35 +2139,25 @@
             document.getElementById('pmCalcTax').textContent = `${formatNum(taxVal)} ${t('currencyUnit')}`;
             document.getElementById('pmCalcGrand').textContent = `${formatNum(grandVal)} ${t('currencyUnit')}`;
 
-            document.getElementById('pmKrokiStreet').textContent = `${t('facingLabel')}: ${pFacing} | ${t('streetWidthLabel')}: ${pStreet}`;
+            document.getElementById('pmKrokiStreet').textContent = en
+                ? `Facing: ${pFacing} | Street: ${pStreet}`
+                : `الواجهة: ${pFacing} | عرض الشارع: ${pStreet}`;
             document.getElementById('pmSvgPlotCode').textContent = pTitle;
             document.getElementById('pmSvgPlotArea').textContent = `${formatNum(plot.area)} ${t('areaUnit')}`;
-            document.getElementById('pmSvgStreetText').textContent = en
-                ? `Street Width ${pStreet} • ${pFacing} Facing`
-                : `شارع بعرض ${plot.street} • واجهة ${plot.facing}`;
+            document.getElementById('pmSvgStreetText').textContent = en ? 'Main Service Street' : 'شارع الخدمات الرئيسي';
 
             const krokiBox = document.getElementById('pmKrokiBox');
             if (showKroki) krokiBox.classList.remove('hidden');
             else krokiBox.classList.add('hidden');
 
             const waMsg = en
-                ? encodeURIComponent(`Hello ${appData.brand.companyEn}, I am inquiring about ${pTitle} (${plot.area} m²) for ${formatNum(plot.totalPrice)} SAR.`)
-                : encodeURIComponent(`السلام عليكم ${appData.brand.companyAr}، أستفسر عن ${plot.title} (${plot.area} م²) بإجمالي ${formatNum(plot.totalPrice)} ريال.`);
+                ? encodeURIComponent(`Hello ${appData.brand.companyEn}, I'm interested in ${pTitle} (${plot.area} m²) for ${formatNum(plot.totalPrice)} SAR.`)
+                : encodeURIComponent(`السلام عليكم ${appData.brand.companyAr}، مهتم بـ ${plot.title} (${plot.area} م²) بإجمالي ${formatNum(plot.totalPrice)} ريال.`);
             document.getElementById('pmWaDirectBtn').href = `https://wa.me/${appData.brand.whatsapp}?text=${waMsg}`;
 
             const modal = document.getElementById('plotModal');
             modal.classList.remove('hidden');
             modal.classList.add('flex');
-        }
-
-        function openInspectionFromPlot() {
-            const pid = activePlotIdForModal || '';
-            closePlotModal();
-            openInspectionModal(pid);
-        }
-
-        function toggleModalKroki() {
-            document.getElementById('pmKrokiBox').classList.toggle('hidden');
         }
 
         function closePlotModal() {
@@ -2037,39 +2166,54 @@
             modal.classList.remove('flex');
         }
 
-        function submitPlotReservation(e) {
-            e.preventDefault();
-            const plot = appData.plots.find(p => p.id === activePlotIdForModal);
-            const name = document.getElementById('resNameInput').value.trim();
-            const phone = document.getElementById('resPhoneInput').value.trim();
-
-            appData.bookings.unshift({
-                id: 'bk-' + Date.now(),
-                name,
-                phone,
-                plotTitle: plot ? `${plot.title} (${plot.titleEn || ''})` : 'قطعة عقارية',
-                price: plot ? formatNum(plot.totalPrice) + ' SAR' : '',
-                date: new Date().toLocaleDateString(isEn() ? 'en-US' : 'ar-SA')
-            });
-            persistAppData();
-            closePlotModal();
-            e.target.reset();
-            showToast(t('bookingSuccessToast'));
+        function toggleModalKroki() {
+            document.getElementById('pmKrokiBox').classList.toggle('hidden');
         }
 
-        // ==================== INSPECTION / VIEWING REQUEST MODAL LOGIC ====================
-        function openInspectionModal(preselectedPlotId = '') {
-            const en = isEn();
-            const sel = document.getElementById('inspPlotSelect');
-            sel.innerHTML = `<option value="general">${en ? 'General Project Viewing / All Plots' : 'معاينة عامة للمخطط / جميع القطع'}</option>`;
-            appData.plots.forEach(p => {
-                const label = en ? `${p.titleEn || p.title} (${p.area} m²)` : `${p.title} (${p.area} م²)`;
-                sel.innerHTML += `<option value="${p.id}">${label}</option>`;
-            });
-            if (preselectedPlotId) sel.value = preselectedPlotId;
+        function submitPlotReservation(event) {
+            event.preventDefault();
+            const name = document.getElementById('resNameInput').value.trim();
+            const phone = document.getElementById('resPhoneInput').value.trim();
+            const plot = appData.plots.find(p => p.id === activePlotIdForModal);
 
-            const todayStr = new Date().toISOString().split('T')[0];
-            document.getElementById('inspDateInput').value = todayStr;
+            appData.bookings = appData.bookings || [];
+            appData.bookings.unshift({
+                id: 'bk-' + Date.now(),
+                name, phone,
+                plotTitle: plot ? plot.title : '',
+                plotId: plot ? plot.id : '',
+                total: plot ? plot.totalPrice : 0,
+                date: new Date().toISOString()
+            });
+            persistAppData();
+            showToast(t('bookingSuccessToast'));
+
+            document.getElementById('resNameInput').value = '';
+            document.getElementById('resPhoneInput').value = '';
+            closePlotModal();
+        }
+
+        function openInspectionFromPlot() {
+            const id = activePlotIdForModal;
+            closePlotModal();
+            openInspectionModal(id || '');
+        }
+
+        // ==================== INSPECTION MODAL ====================
+        function openInspectionModal(plotId) {
+            const select = document.getElementById('inspPlotSelect');
+            const en = isEn();
+            select.innerHTML = `<option value="">${en ? '-- Select Plot --' : '-- اختر القطعة --'}</option>`;
+            appData.plots.forEach(p => {
+                const title = en ? (p.titleEn || p.title) : p.title;
+                select.innerHTML += `<option value="${p.id}">${title} (${p.area} ${t('areaUnit')})</option>`;
+            });
+            if (plotId) select.value = plotId;
+
+            const dateInput = document.getElementById('inspDateInput');
+            const today = new Date().toISOString().split('T')[0];
+            dateInput.min = today;
+            if (!dateInput.value) dateInput.value = today;
 
             const modal = document.getElementById('inspectionModal');
             modal.classList.remove('hidden');
@@ -2082,535 +2226,510 @@
             modal.classList.remove('flex');
         }
 
-        function submitInspectionRequest(e) {
-            e.preventDefault();
+        function submitInspectionRequest(event) {
+            event.preventDefault();
             const name = document.getElementById('inspNameInput').value.trim();
             const phone = document.getElementById('inspPhoneInput').value.trim();
             const plotId = document.getElementById('inspPlotSelect').value;
             const date = document.getElementById('inspDateInput').value;
-            const timeSlot = document.getElementById('inspTimeInput').value;
+            const time = document.getElementById('inspTimeInput').value;
             const notes = document.getElementById('inspNotesInput').value.trim();
-
             const plot = appData.plots.find(p => p.id === plotId);
-            const plotLabel = plot ? `${plot.title} (${plot.titleEn || ''})` : 'معاينة عامة للمخطط / General Viewing';
 
-            if (!Array.isArray(appData.inspections)) appData.inspections = [];
+            appData.inspections = appData.inspections || [];
             appData.inspections.unshift({
-                id: 'insp-' + Date.now(),
-                name,
-                phone,
-                plotTitle: plotLabel,
-                visitDate: date,
-                timeSlot,
-                notes
+                id: 'ins-' + Date.now(),
+                name, phone,
+                plotTitle: plot ? plot.title : (isEn() ? 'General' : 'عام'),
+                plotId,
+                date, time, notes,
+                createdAt: new Date().toISOString()
             });
-
             persistAppData();
-            closeInspectionModal();
-            e.target.reset();
             showToast(t('inspSuccessToast'));
+
+            document.getElementById('inspNameInput').value = '';
+            document.getElementById('inspPhoneInput').value = '';
+            document.getElementById('inspNotesInput').value = '';
+            closeInspectionModal();
         }
 
-        // ==================== SERVICES GRID ====================
+        // ==================== SERVICES ====================
         function renderServicesGrid() {
             const grid = document.getElementById('servicesGrid');
+            if (!grid) return;
             const en = isEn();
-            grid.innerHTML = '';
-            appData.services.forEach(srv => {
-                const sTitle = en ? (srv.titleEn || srv.title) : srv.title;
-                const msg = en
-                    ? encodeURIComponent(`Hello ${appData.brand.companyEn}, I would like to request service: ${sTitle}`)
-                    : encodeURIComponent(`السلام عليكم ${appData.brand.companyAr}، أرغب بطلب خدمة: ${srv.title}`);
-                const a = document.createElement('a');
-                a.href = `https://wa.me/${appData.brand.whatsapp}?text=${msg}`;
-                a.target = '_blank';
-                a.className = 'service-card-box rounded-2xl py-3.5 px-3 flex flex-col items-center justify-center gap-2 text-center';
-                a.innerHTML = `
-                    <i class="fa-solid ${srv.icon} text-goldLight text-2xl sm:text-3xl"></i>
-                    <span class="font-heading font-extrabold text-xs sm:text-sm text-white leading-snug">${sTitle}</span>
-                `;
-                grid.appendChild(a);
-            });
+            grid.innerHTML = appData.services.map(s => `
+                <div class="service-card-box rounded-2xl p-3.5 text-center space-y-2">
+                    <div class="w-11 h-11 mx-auto rounded-xl gold-metallic-btn flex items-center justify-center text-lg">
+                        <i class="fa-solid ${s.icon}"></i>
+                    </div>
+                    <h3 class="font-heading font-black text-xs sm:text-sm text-white">${en ? (s.titleEn || s.title) : s.title}</h3>
+                </div>
+            `).join('');
         }
 
-        // ==================== CONTROL PANEL MANAGEMENT ====================
-        function openAdminPanel(tab = 'ads') {
+        // ==================== SIDE DRAWER ====================
+        function toggleSideDrawer() {
+            const d = document.getElementById('sideDrawer');
+            d.classList.toggle('hidden');
+        }
+
+        // ==================== ADMIN PANEL ====================
+        function openAdminPanel(tab) {
+            const modal = document.getElementById('adminModal');
+            modal.classList.remove('hidden');
+            populateBrandForm();
+            renderAdminAdsList();
+            renderAdminPlotsList();
+            renderAdminBookingsList();
+            renderAdminInspectionsList();
+            renderAdminServicesList();
             renderAdminKPIs();
-            populateBrandInputs();
-            renderAdminAds();
-            renderAdminPlots();
-            renderAdminServices();
-            renderAdminBookings();
-            renderAdminInspections();
             updateThemeSelectionUI();
-            switchAdminTab(tab);
-            document.getElementById('adminModal').classList.remove('hidden');
+            switchAdminTab(tab || 'ads');
         }
 
         function closeAdminPanel() {
             document.getElementById('adminModal').classList.add('hidden');
-            renderBrandDetails();
-            renderHeroSlider();
-            renderExplorer();
-            renderServicesGrid();
-            renderAdminKPIs();
+            applyLanguageUI();
         }
 
-        function switchAdminTab(tabName) {
+        function switchAdminTab(tab) {
             document.querySelectorAll('.adm-pane').forEach(p => p.classList.add('hidden'));
-            document.getElementById(`admSec-${tabName}`).classList.remove('hidden');
+            document.getElementById(`admSec-${tab}`)?.classList.remove('hidden');
 
-            ['ads', 'plots', 'texts', 'services', 'design'].forEach(tKey => {
-                const btn = document.getElementById(`admBtn-${tKey}`);
+            ['ads', 'plots', 'texts', 'services', 'design'].forEach(tb => {
+                const btn = document.getElementById(`admBtn-${tb}`);
                 if (!btn) return;
-                btn.className = tKey === tabName
-                    ? 'px-3.5 py-2 rounded-xl gold-metallic-btn font-heading font-extrabold text-xs sm:text-sm whitespace-nowrap transition'
-                    : 'px-3.5 py-2 rounded-xl bg-[#073B23] text-[#D8ECE2] border border-goldMid/35 font-heading font-bold text-xs sm:text-sm whitespace-nowrap transition';
+                btn.className = tb === tab
+                    ? 'px-3.5 py-2 rounded-xl gold-metallic-btn text-xs sm:text-sm font-heading font-extrabold whitespace-nowrap transition'
+                    : 'px-3.5 py-2 rounded-xl bg-[#042818] text-goldLight border border-goldMid/40 hover:border-goldLight text-xs sm:text-sm font-heading font-extrabold whitespace-nowrap transition';
             });
+
+            if (tab === 'ads') renderAdminAdsList();
+            if (tab === 'plots') renderAdminPlotsList();
+            if (tab === 'services') {
+                renderAdminBookingsList();
+                renderAdminInspectionsList();
+                renderAdminServicesList();
+            }
         }
 
-        function onImageFileCompressed(e, inputId, wrapId, imgId) {
-            const file = e.target.files[0];
+        // ==================== IMAGE UPLOAD COMPRESSION ====================
+        function onImageFileCompressed(event, urlInputId, previewWrapId, previewImgId) {
+            const file = event.target.files && event.target.files[0];
             if (!file) return;
             const reader = new FileReader();
-            reader.onload = ev => {
+            reader.onload = (e) => {
                 const img = new Image();
                 img.onload = () => {
+                    const maxW = 1200;
+                    const scale = Math.min(1, maxW / img.width);
                     const canvas = document.createElement('canvas');
-                    const maxW = 800;
-                    const scale = img.width > maxW ? maxW / img.width : 1;
-                    canvas.width = img.width * scale;
-                    canvas.height = img.height * scale;
-                    canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
-                    const dataUrl = canvas.toDataURL('image/jpeg', 0.78);
-                    document.getElementById(inputId).value = dataUrl;
-                    if (wrapId && imgId) syncPreviewBox(inputId, wrapId, imgId);
+                    canvas.width = Math.round(img.width * scale);
+                    canvas.height = Math.round(img.height * scale);
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                    const dataUrl = canvas.toDataURL('image/jpeg', 0.82);
+                    document.getElementById(urlInputId).value = dataUrl;
+                    syncPreviewBox(urlInputId, previewWrapId, previewImgId);
                 };
-                img.src = ev.target.result;
+                img.src = e.target.result;
             };
             reader.readAsDataURL(file);
         }
 
-        function syncPreviewBox(inputId, wrapId, imgId) {
-            const val = document.getElementById(inputId).value.trim();
-            const wrap = document.getElementById(wrapId);
-            const img = document.getElementById(imgId);
-            if (val) {
-                img.src = val;
+        function syncPreviewBox(urlInputId, previewWrapId, previewImgId) {
+            const url = (document.getElementById(urlInputId)?.value || '').trim();
+            const wrap = document.getElementById(previewWrapId);
+            const img = document.getElementById(previewImgId);
+            if (!wrap || !img) return;
+            if (url) {
+                img.src = url;
                 wrap.classList.remove('hidden');
             } else {
+                img.removeAttribute('src');
                 wrap.classList.add('hidden');
             }
         }
 
-        // Tab 1: Hero Ads CRUD
-        function saveAdForm(e) {
-            e.preventDefault();
-            const editId = document.getElementById('afId').value;
-            const titleAr = document.getElementById('afTitle').value.trim();
-            const badgeAr = document.getElementById('afBadge').value.trim() || 'جديد';
-            const descAr = document.getElementById('afDesc').value.trim();
-
-            const item = {
-                id: editId || 'ad-' + Date.now(),
-                title: titleAr,
-                titleEn: document.getElementById('afTitleEn').value.trim() || titleAr,
-                badge: badgeAr,
-                badgeEn: document.getElementById('afBadgeEn').value.trim() || 'Featured',
-                desc: descAr,
-                descEn: document.getElementById('afDescEn').value.trim() || descAr,
-                image: document.getElementById('afImgUrl').value.trim() || DEFAULT_DATA.ads[0].image
+        // ==================== ADMIN: ADS ====================
+        function saveAdForm(event) {
+            event.preventDefault();
+            const id = document.getElementById('afId').value;
+            const ad = {
+                id: id || 'ad-' + Date.now(),
+                title: document.getElementById('afTitle').value.trim(),
+                titleEn: document.getElementById('afTitleEn').value.trim(),
+                badge: document.getElementById('afBadge').value.trim(),
+                badgeEn: document.getElementById('afBadgeEn').value.trim(),
+                desc: document.getElementById('afDesc').value.trim(),
+                descEn: document.getElementById('afDescEn').value.trim(),
+                image: document.getElementById('afImgUrl').value.trim(),
+                video: document.getElementById('afVideoUrl').value.trim()
             };
 
-            if (editId) {
-                const idx = appData.ads.findIndex(a => a.id === editId);
-                if (idx !== -1) appData.ads[idx] = item;
-                showToast(isEn() ? 'Ad updated' : 'تم تحديث الإعلان');
+            if (id) {
+                const idx = appData.ads.findIndex(a => a.id === id);
+                if (idx >= 0) appData.ads[idx] = ad;
             } else {
-                appData.ads.unshift(item);
-                activeSlideIndex = 0;
-                showToast(isEn() ? 'Ad published in Hero' : 'تم نشر الإعلان في الواجهة الرئيسية');
+                appData.ads.push(ad);
             }
             persistAppData();
             resetAdForm();
-            renderAdminAds();
+            renderAdminAdsList();
             renderHeroSlider();
-        }
-
-        function editAdItem(id) {
-            const a = appData.ads.find(x => x.id === id);
-            if (!a) return;
-            document.getElementById('afId').value = a.id;
-            document.getElementById('afTitle').value = a.title;
-            document.getElementById('afTitleEn').value = a.titleEn || '';
-            document.getElementById('afBadge').value = a.badge || '';
-            document.getElementById('afBadgeEn').value = a.badgeEn || '';
-            document.getElementById('afDesc').value = a.desc;
-            document.getElementById('afDescEn').value = a.descEn || '';
-            document.getElementById('afImgUrl').value = a.image || '';
-            syncPreviewBox('afImgUrl', 'afPreviewWrap', 'afPreviewImg');
-            document.getElementById('adFormHeading').textContent = `تعديل: ${a.title}`;
-            document.getElementById('cancelAdEdit').classList.remove('hidden');
+            showToast(isEn() ? 'Ad saved successfully' : 'تم حفظ الإعلان بنجاح');
         }
 
         function resetAdForm() {
-            ['afId', 'afTitle', 'afTitleEn', 'afBadge', 'afBadgeEn', 'afDesc', 'afDescEn', 'afImgUrl'].forEach(id => {
-                document.getElementById(id).value = '';
-            });
+            document.getElementById('afId').value = '';
+            document.getElementById('afTitle').value = '';
+            document.getElementById('afTitleEn').value = '';
+            document.getElementById('afBadge').value = '';
+            document.getElementById('afBadgeEn').value = '';
+            document.getElementById('afDesc').value = '';
+            document.getElementById('afDescEn').value = '';
+            document.getElementById('afImgUrl').value = '';
+            document.getElementById('afVideoUrl').value = '';
             document.getElementById('afPreviewWrap').classList.add('hidden');
+            document.getElementById('afVideoPreviewWrap').classList.add('hidden');
+            document.getElementById('afVideoPreviewWrap').innerHTML = '<video id="afVideoPreviewEl" src="" controls muted playsinline class="h-28 w-52 object-cover rounded-xl border border-goldMid/50 bg-black"></video>';
             document.getElementById('adFormHeading').textContent = 'إضافة إعلان أو شريحة عرض رئيسية بالصور';
             document.getElementById('cancelAdEdit').classList.add('hidden');
         }
 
-        function deleteAdItem(id) {
-            if (appData.ads.length <= 1) return;
+        function editAd(id) {
+            const ad = appData.ads.find(a => a.id === id);
+            if (!ad) return;
+            document.getElementById('afId').value = ad.id;
+            document.getElementById('afTitle').value = ad.title || '';
+            document.getElementById('afTitleEn').value = ad.titleEn || '';
+            document.getElementById('afBadge').value = ad.badge || '';
+            document.getElementById('afBadgeEn').value = ad.badgeEn || '';
+            document.getElementById('afDesc').value = ad.desc || '';
+            document.getElementById('afDescEn').value = ad.descEn || '';
+            document.getElementById('afImgUrl').value = ad.image || '';
+            document.getElementById('afVideoUrl').value = ad.video || '';
+            syncPreviewBox('afImgUrl', 'afPreviewWrap', 'afPreviewImg');
+            syncVideoPreviewBox('afVideoUrl', 'afVideoPreviewWrap', 'afVideoPreviewEl');
+            document.getElementById('adFormHeading').textContent = 'تعديل الإعلان';
+            document.getElementById('cancelAdEdit').classList.remove('hidden');
+            document.getElementById('admSec-ads').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function deleteAd(id) {
+            if (!confirm(isEn() ? 'Delete this ad?' : 'حذف هذا الإعلان؟')) return;
             appData.ads = appData.ads.filter(a => a.id !== id);
             persistAppData();
-            renderAdminAds();
+            renderAdminAdsList();
             renderHeroSlider();
             showToast(isEn() ? 'Ad deleted' : 'تم حذف الإعلان');
         }
 
-        function renderAdminAds() {
-            const list = document.getElementById('admAdsList');
+        function renderAdminAdsList() {
+            const box = document.getElementById('admAdsList');
             document.getElementById('admAdsCount').textContent = appData.ads.length;
-            list.innerHTML = '';
-            appData.ads.forEach(a => {
-                const row = document.createElement('div');
-                row.className = 'rounded-2xl bg-[#042818] border border-goldMid/35 p-3 flex items-center justify-between gap-2';
-                row.innerHTML = `
-                    <div class="flex items-center gap-3">
-                        <img src="${a.image}" class="w-14 h-12 rounded-xl object-cover border border-goldMid/40 shrink-0">
-                        <div>
-                            <p class="font-heading font-bold text-sm text-white">${a.title}</p>
-                            <p class="text-xs text-goldLight">${a.desc}</p>
-                        </div>
+            box.innerHTML = appData.ads.map(ad => `
+                <div class="rounded-2xl bg-[#042818] border border-goldMid/40 p-3 flex items-center gap-3">
+                    <img src="${ad.image}" alt="" class="w-20 h-14 object-cover rounded-lg border border-goldMid/40 shrink-0">
+                    <div class="flex-1 min-w-0">
+                        <p class="font-heading font-black text-xs sm:text-sm text-white truncate">${ad.title}</p>
+                        <p class="text-[10px] text-goldLight truncate">${ad.desc || ''}</p>
+                        ${ad.video ? '<span class="inline-block mt-1 px-2 py-0.5 rounded bg-emerald-700 text-[9px] font-bold text-white"><i class="fa-solid fa-video mx-1"></i>فيديو مرفق</span>' : ''}
                     </div>
-                    <div class="flex items-center gap-1.5">
-                        <button onclick="editAdItem('${a.id}')" class="w-8 h-8 rounded-lg bg-amber-500/20 text-goldLight flex items-center justify-center"><i class="fa-solid fa-pen text-xs"></i></button>
-                        <button onclick="deleteAdItem('${a.id}')" class="w-8 h-8 rounded-lg bg-red-500/20 text-red-300 flex items-center justify-center"><i class="fa-solid fa-trash text-xs"></i></button>
+                    <div class="flex flex-col gap-1">
+                        <button onclick="editAd('${ad.id}')" class="px-2.5 py-1 rounded-lg gold-metallic-btn text-[10px] font-bold">تعديل</button>
+                        <button onclick="deleteAd('${ad.id}')" class="px-2.5 py-1 rounded-lg bg-red-900/70 text-red-100 text-[10px] font-bold">حذف</button>
                     </div>
-                `;
-                list.appendChild(row);
-            });
+                </div>
+            `).join('');
         }
 
-        // Tab 2: Plots CRUD
+        // ==================== ADMIN: PLOTS ====================
         function autoCalcPlotPrice(source) {
-            const areaEl = document.getElementById('pfArea');
-            const meterEl = document.getElementById('pfMeterPrice');
-            const totalEl = document.getElementById('pfPrice');
-            const area = Number(areaEl.value || 0);
-            if (!area) return;
-
-            if (source === 'meter' || source === 'area') {
-                const meter = Number(meterEl.value || 0);
-                if (meter > 0) totalEl.value = Math.round(area * meter);
+            const area = Number(document.getElementById('pfArea').value || 0);
+            const meter = Number(document.getElementById('pfMeterPrice').value || 0);
+            const total = Number(document.getElementById('pfPrice').value || 0);
+            if (source === 'area' || source === 'meter') {
+                if (area > 0 && meter > 0) document.getElementById('pfPrice').value = area * meter;
             } else if (source === 'total') {
-                const total = Number(totalEl.value || 0);
-                if (total > 0) meterEl.value = Math.round(total / area);
+                if (area > 0 && total > 0) document.getElementById('pfMeterPrice').value = Math.round(total / area);
             }
         }
 
-        function savePlotForm(e) {
-            e.preventDefault();
-            const editId = document.getElementById('pfId').value;
-            const area = Number(document.getElementById('pfArea').value);
-            const totalPrice = Number(document.getElementById('pfPrice').value);
-            const meterPrice = Number(document.getElementById('pfMeterPrice').value) || Math.round(totalPrice / (area || 1));
-            const image = document.getElementById('pfImgUrl').value.trim() || DEFAULT_DATA.plots[0].image;
-            const blueprint = document.getElementById('pfBlueprintUrl').value.trim() || image;
-            const titleAr = document.getElementById('pfTitle').value.trim();
-            const blockAr = document.getElementById('pfBlock').value.trim();
-            const facingAr = document.getElementById('pfFacing').value.trim();
-            const mapX = Number(document.getElementById('pfMapX').value) || (40 + (appData.plots.length % 3) * 180);
-            const mapY = Number(document.getElementById('pfMapY').value) || (35 + Math.floor(appData.plots.length / 3) * 125);
-
-            const item = {
-                id: editId || 'plot-' + Date.now(),
-                title: titleAr,
-                titleEn: document.getElementById('pfTitleEn').value.trim() || titleAr,
-                block: blockAr,
-                blockEn: document.getElementById('pfBlockEn').value.trim() || blockAr,
+        function savePlotForm(event) {
+            event.preventDefault();
+            const id = document.getElementById('pfId').value;
+            const plot = {
+                id: id || 'plot-' + Date.now(),
+                title: document.getElementById('pfTitle').value.trim(),
+                titleEn: document.getElementById('pfTitleEn').value.trim(),
+                block: document.getElementById('pfBlock').value.trim(),
+                blockEn: document.getElementById('pfBlockEn').value.trim(),
                 usage: document.getElementById('pfUsage').value,
-                area,
-                meterPrice,
-                totalPrice,
+                area: Number(document.getElementById('pfArea').value),
+                meterPrice: Number(document.getElementById('pfMeterPrice').value) || 0,
+                totalPrice: Number(document.getElementById('pfPrice').value),
                 status: document.getElementById('pfStatus').value,
-                facing: facingAr,
-                facingEn: document.getElementById('pfFacingEn').value.trim() || facingAr,
+                facing: document.getElementById('pfFacing').value.trim(),
+                facingEn: document.getElementById('pfFacingEn').value.trim(),
                 street: document.getElementById('pfStreet').value.trim(),
-                image,
-                blueprint,
-                mapPos: { x: mapX, y: mapY, w: 160, h: 95 }
+                image: document.getElementById('pfImgUrl').value.trim() || 'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=900&q=80',
+                blueprint: document.getElementById('pfBlueprintUrl').value.trim() || '',
+                mapPos: {
+                    x: Number(document.getElementById('pfMapX').value) || 40,
+                    y: Number(document.getElementById('pfMapY').value) || 35,
+                    w: 165, h: 95
+                }
             };
 
-            if (editId) {
-                const idx = appData.plots.findIndex(p => p.id === editId);
-                if (idx !== -1) appData.plots[idx] = item;
-                showToast(isEn() ? 'Plot updated' : 'تم تحديث بيانات القطعة');
+            if (id) {
+                const idx = appData.plots.findIndex(p => p.id === id);
+                if (idx >= 0) appData.plots[idx] = plot;
             } else {
-                appData.plots.unshift(item);
-                showToast(isEn() ? 'Plot added' : 'تمت إضافة القطعة الجديدة');
+                appData.plots.push(plot);
             }
             persistAppData();
             resetPlotForm();
-            renderAdminPlots();
+            renderAdminPlotsList();
             renderExplorer();
-        }
-
-        function editPlotItem(id) {
-            const p = appData.plots.find(x => x.id === id);
-            if (!p) return;
-            document.getElementById('pfId').value = p.id;
-            document.getElementById('pfTitle').value = p.title;
-            document.getElementById('pfTitleEn').value = p.titleEn || '';
-            document.getElementById('pfBlock').value = p.block;
-            document.getElementById('pfBlockEn').value = p.blockEn || '';
-            document.getElementById('pfUsage').value = p.usage;
-            document.getElementById('pfArea').value = p.area;
-            document.getElementById('pfMeterPrice').value = p.meterPrice || Math.round(p.totalPrice / (p.area || 1));
-            document.getElementById('pfPrice').value = p.totalPrice;
-            document.getElementById('pfStatus').value = p.status;
-            document.getElementById('pfFacing').value = p.facing;
-            document.getElementById('pfFacingEn').value = p.facingEn || '';
-            document.getElementById('pfStreet').value = p.street;
-            document.getElementById('pfMapX').value = p.mapPos?.x || '';
-            document.getElementById('pfMapY').value = p.mapPos?.y || '';
-            document.getElementById('pfImgUrl').value = p.image || '';
-            document.getElementById('pfBlueprintUrl').value = p.blueprint || '';
-            syncPreviewBox('pfImgUrl', 'pfPreviewWrap', 'pfPreviewImg');
-            syncPreviewBox('pfBlueprintUrl', 'pfBpPreviewWrap', 'pfBpPreviewImg');
-            document.getElementById('plotFormHeading').textContent = `تعديل: ${p.title}`;
-            document.getElementById('cancelPlotEdit').classList.remove('hidden');
+            showToast(isEn() ? 'Plot saved' : 'تم حفظ القطعة');
         }
 
         function resetPlotForm() {
-            ['pfId', 'pfTitle', 'pfTitleEn', 'pfBlockEn', 'pfArea', 'pfMeterPrice', 'pfPrice', 'pfFacing', 'pfFacingEn', 'pfStreet', 'pfMapX', 'pfMapY', 'pfImgUrl', 'pfBlueprintUrl'].forEach(id => {
-                document.getElementById(id).value = '';
+            ['pfId','pfTitle','pfTitleEn','pfBlock','pfBlockEn','pfArea','pfMeterPrice','pfPrice','pfFacing','pfFacingEn','pfStreet','pfMapX','pfMapY','pfImgUrl','pfBlueprintUrl'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.value = '';
             });
+            document.getElementById('pfUsage').value = 'سكني';
+            document.getElementById('pfStatus').value = 'available';
             document.getElementById('pfPreviewWrap').classList.add('hidden');
             document.getElementById('pfBpPreviewWrap').classList.add('hidden');
             document.getElementById('plotFormHeading').textContent = 'إضافة أو تعديل قطعة أرض ومخططها';
             document.getElementById('cancelPlotEdit').classList.add('hidden');
         }
 
-        function deletePlotItem(id) {
+        function editPlot(id) {
+            const p = appData.plots.find(x => x.id === id);
+            if (!p) return;
+            document.getElementById('pfId').value = p.id;
+            document.getElementById('pfTitle').value = p.title || '';
+            document.getElementById('pfTitleEn').value = p.titleEn || '';
+            document.getElementById('pfBlock').value = p.block || '';
+            document.getElementById('pfBlockEn').value = p.blockEn || '';
+            document.getElementById('pfUsage').value = p.usage || 'سكني';
+            document.getElementById('pfArea').value = p.area || '';
+            document.getElementById('pfMeterPrice').value = p.meterPrice || '';
+            document.getElementById('pfPrice').value = p.totalPrice || '';
+            document.getElementById('pfStatus').value = p.status || 'available';
+            document.getElementById('pfFacing').value = p.facing || '';
+            document.getElementById('pfFacingEn').value = p.facingEn || '';
+            document.getElementById('pfStreet').value = p.street || '';
+            document.getElementById('pfMapX').value = p.mapPos?.x || '';
+            document.getElementById('pfMapY').value = p.mapPos?.y || '';
+            document.getElementById('pfImgUrl').value = p.image || '';
+            document.getElementById('pfBlueprintUrl').value = p.blueprint || '';
+            syncPreviewBox('pfImgUrl', 'pfPreviewWrap', 'pfPreviewImg');
+            syncPreviewBox('pfBlueprintUrl', 'pfBpPreviewWrap', 'pfBpPreviewImg');
+            document.getElementById('plotFormHeading').textContent = 'تعديل القطعة';
+            document.getElementById('cancelPlotEdit').classList.remove('hidden');
+            document.getElementById('admSec-plots').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function deletePlot(id) {
+            if (!confirm(isEn() ? 'Delete this plot?' : 'حذف هذه القطعة؟')) return;
             appData.plots = appData.plots.filter(p => p.id !== id);
             persistAppData();
-            renderAdminPlots();
+            renderAdminPlotsList();
             renderExplorer();
             showToast(isEn() ? 'Plot deleted' : 'تم حذف القطعة');
         }
 
-        function renderAdminPlots() {
+        function renderAdminPlotsList() {
             const box = document.getElementById('admPlotsList');
             document.getElementById('admPlotsCountBadge').textContent = appData.plots.length;
-            box.innerHTML = '';
-            appData.plots.forEach(p => {
-                const row = document.createElement('div');
-                row.className = 'rounded-2xl bg-[#042818] border border-goldMid/35 p-3 flex items-center justify-between gap-2';
-                row.innerHTML = `
-                    <div class="flex items-center gap-3">
-                        <img src="${p.image}" class="w-12 h-12 rounded-xl object-cover border border-goldMid/40 shrink-0">
-                        <div>
-                            <p class="font-heading font-bold text-sm text-white">${p.title} ${p.titleEn ? '• ' + p.titleEn : ''}</p>
-                            <p class="text-xs text-goldLight">${p.area} م² • ${formatNum(p.totalPrice)} SAR</p>
-                        </div>
+            box.innerHTML = appData.plots.map(p => `
+                <div class="rounded-2xl bg-[#042818] border border-goldMid/40 p-3 flex items-center gap-3">
+                    <img src="${p.image}" alt="" class="w-20 h-14 object-cover rounded-lg border border-goldMid/40 shrink-0">
+                    <div class="flex-1 min-w-0">
+                        <p class="font-heading font-black text-xs sm:text-sm text-white truncate">${p.title}</p>
+                        <p class="text-[10px] text-goldLight">${p.area} م² • ${formatNum(p.totalPrice)} ريال • ${p.status}</p>
                     </div>
-                    <div class="flex items-center gap-1.5">
-                        <button onclick="editPlotItem('${p.id}')" class="w-8 h-8 rounded-lg bg-amber-500/20 text-goldLight flex items-center justify-center"><i class="fa-solid fa-pen text-xs"></i></button>
-                        <button onclick="deletePlotItem('${p.id}')" class="w-8 h-8 rounded-lg bg-red-500/20 text-red-300 flex items-center justify-center"><i class="fa-solid fa-trash text-xs"></i></button>
+                    <div class="flex flex-col gap-1">
+                        <button onclick="editPlot('${p.id}')" class="px-2.5 py-1 rounded-lg gold-metallic-btn text-[10px] font-bold">تعديل</button>
+                        <button onclick="deletePlot('${p.id}')" class="px-2.5 py-1 rounded-lg bg-red-900/70 text-red-100 text-[10px] font-bold">حذف</button>
                     </div>
-                `;
-                box.appendChild(row);
-            });
+                </div>
+            `).join('');
         }
 
-        // Tab 3: Brand, Projects Count & Visitors Counter
-        function populateBrandInputs() {
+        // ==================== ADMIN: BRAND/TEXTS ====================
+        function populateBrandForm() {
             const b = appData.brand;
-            document.getElementById('bfCompanyAr').value = b.companyAr;
-            document.getElementById('bfCompanyEn').value = b.companyEn;
-            document.getElementById('bfPhone').value = b.phone;
-            document.getElementById('bfWhatsapp').value = b.whatsapp;
-            document.getElementById('bfLocation').value = b.location;
+            document.getElementById('bfCompanyAr').value = b.companyAr || '';
+            document.getElementById('bfCompanyEn').value = b.companyEn || '';
+            document.getElementById('bfPhone').value = b.phone || '';
+            document.getElementById('bfWhatsapp').value = b.whatsapp || '';
+            document.getElementById('bfLocation').value = b.location || '';
             document.getElementById('bfLocationEn').value = b.locationEn || '';
-            document.getElementById('bfLicense').value = b.license;
-            document.getElementById('bfAreas').value = b.areas;
+            document.getElementById('bfLicense').value = b.license || '';
+            document.getElementById('bfAreas').value = b.areas || '';
             document.getElementById('bfAreasEn').value = b.areasEn || '';
-            document.getElementById('bfStartPrice').value = b.startPrice;
+            document.getElementById('bfStartPrice').value = b.startPrice || '';
             document.getElementById('bfStartPriceEn').value = b.startPriceEn || '';
             document.getElementById('bfProjectsCount').value = b.projectsCount ?? 4;
-            document.getElementById('bfTotalUnitsOverride').value = b.totalUnitsOverride ?? 0;
+            document.getElementById('bfTotalUnitsOverride').value = b.totalUnitsOverride || 0;
             document.getElementById('bfVisitorsCount').value = recordAndGetVisitors24h();
         }
 
-        function saveBrandForm(e) {
-            e.preventDefault();
-            appData.brand = {
-                companyAr: document.getElementById('bfCompanyAr').value.trim(),
-                companyEn: document.getElementById('bfCompanyEn').value.trim(),
-                phone: document.getElementById('bfPhone').value.trim(),
-                whatsapp: document.getElementById('bfWhatsapp').value.trim(),
-                location: document.getElementById('bfLocation').value.trim(),
-                locationEn: document.getElementById('bfLocationEn').value.trim(),
-                license: document.getElementById('bfLicense').value.trim(),
-                areas: document.getElementById('bfAreas').value.trim(),
-                areasEn: document.getElementById('bfAreasEn').value.trim(),
-                startPrice: document.getElementById('bfStartPrice').value.trim(),
-                startPriceEn: document.getElementById('bfStartPriceEn').value.trim(),
-                projectsCount: Number(document.getElementById('bfProjectsCount').value || 0),
-                totalUnitsOverride: Number(document.getElementById('bfTotalUnitsOverride').value || 0)
-            };
-            const manualVisitors = Number(document.getElementById('bfVisitorsCount').value || 0);
-            setVisitors24hManual(manualVisitors);
+        function saveBrandForm(event) {
+            event.preventDefault();
+            const b = appData.brand;
+            b.companyAr = document.getElementById('bfCompanyAr').value.trim();
+            b.companyEn = document.getElementById('bfCompanyEn').value.trim();
+            b.phone = document.getElementById('bfPhone').value.trim();
+            b.whatsapp = document.getElementById('bfWhatsapp').value.trim();
+            b.location = document.getElementById('bfLocation').value.trim();
+            b.locationEn = document.getElementById('bfLocationEn').value.trim();
+            b.license = document.getElementById('bfLicense').value.trim();
+            b.areas = document.getElementById('bfAreas').value.trim();
+            b.areasEn = document.getElementById('bfAreasEn').value.trim();
+            b.startPrice = document.getElementById('bfStartPrice').value.trim();
+            b.startPriceEn = document.getElementById('bfStartPriceEn').value.trim();
+            b.projectsCount = Number(document.getElementById('bfProjectsCount').value) || 0;
+            b.totalUnitsOverride = Number(document.getElementById('bfTotalUnitsOverride').value) || 0;
+
+            const visitorsVal = Number(document.getElementById('bfVisitorsCount').value) || 0;
+            setVisitors24hManual(visitorsVal);
 
             persistAppData();
             renderBrandDetails();
-            renderExplorer();
-            renderServicesGrid();
-            showToast(isEn() ? 'Metrics & company info saved' : 'تم حفظ البيانات والإحصائيات');
+            renderAdminKPIs();
+            showToast(isEn() ? 'Brand & metrics saved' : 'تم حفظ البيانات والإحصائيات');
         }
 
-        // Tab 4: Bookings, Inspections & Services
-        function addServiceItem(e) {
-            e.preventDefault();
-            const tAr = document.getElementById('svTitle').value.trim();
-            const tEn = document.getElementById('svTitleEn').value.trim() || tAr;
-            appData.services.push({
-                title: tAr,
-                titleEn: tEn,
-                icon: document.getElementById('svIcon').value
-            });
+        // ==================== ADMIN: BOOKINGS & INSPECTIONS ====================
+        function renderAdminBookingsList() {
+            const box = document.getElementById('admBookingsList');
+            const list = appData.bookings || [];
+            document.getElementById('admBookingsCount').textContent = list.length;
+            if (!list.length) {
+                box.innerHTML = '<p class="text-xs text-goldLight/70 text-center py-4">لا توجد طلبات حجز حالياً</p>';
+                return;
+            }
+            box.innerHTML = list.map(b => `
+                <div class="rounded-xl bg-[#042818] border border-goldMid/40 p-2.5 text-xs">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <p class="font-bold text-white">${b.name} • <span dir="ltr">${b.phone}</span></p>
+                            <p class="text-goldLight">${b.plotTitle} — ${formatNum(b.total)} ريال</p>
+                        </div>
+                        <span class="text-[10px] text-goldLight/70">${new Date(b.date).toLocaleString('ar-SA')}</span>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function clearBookingsLog() {
+            if (!confirm('مسح جميع طلبات الحجز؟')) return;
+            appData.bookings = [];
             persistAppData();
-            e.target.reset();
-            renderAdminServices();
+            renderAdminBookingsList();
+        }
+
+        function renderAdminInspectionsList() {
+            const box = document.getElementById('admInspectionsList');
+            const list = appData.inspections || [];
+            document.getElementById('admInspectionsCount').textContent = list.length;
+            if (!list.length) {
+                box.innerHTML = '<p class="text-xs text-goldLight/70 text-center py-4">لا توجد طلبات معاينة حالياً</p>';
+                return;
+            }
+            box.innerHTML = list.map(i => `
+                <div class="rounded-xl bg-[#042818] border border-goldMid/40 p-2.5 text-xs">
+                    <p class="font-bold text-white">${i.name} • <span dir="ltr">${i.phone}</span></p>
+                    <p class="text-goldLight">${i.plotTitle} — ${i.date} • ${i.time}</p>
+                    ${i.notes ? `<p class="text-[10px] text-goldLight/80 mt-1">${i.notes}</p>` : ''}
+                </div>
+            `).join('');
+        }
+
+        function clearInspectionsLog() {
+            if (!confirm('مسح جميع طلبات المعاينة؟')) return;
+            appData.inspections = [];
+            persistAppData();
+            renderAdminInspectionsList();
+        }
+
+        // ==================== ADMIN: SERVICES ====================
+        function addServiceItem(event) {
+            event.preventDefault();
+            const title = document.getElementById('svTitle').value.trim();
+            const titleEn = document.getElementById('svTitleEn').value.trim();
+            const icon = document.getElementById('svIcon').value;
+            if (!title) return;
+            appData.services.push({ title, titleEn, icon });
+            persistAppData();
+            document.getElementById('svTitle').value = '';
+            document.getElementById('svTitleEn').value = '';
+            renderAdminServicesList();
             renderServicesGrid();
             showToast(isEn() ? 'Service added' : 'تمت إضافة الخدمة');
         }
 
-        function deleteServiceItem(idx) {
+        function deleteService(idx) {
+            if (!confirm('حذف هذه الخدمة؟')) return;
             appData.services.splice(idx, 1);
             persistAppData();
-            renderAdminServices();
+            renderAdminServicesList();
             renderServicesGrid();
         }
 
-        function renderAdminServices() {
+        function renderAdminServicesList() {
             const box = document.getElementById('admServicesList');
-            box.innerHTML = '';
-            appData.services.forEach((srv, idx) => {
-                const row = document.createElement('div');
-                row.className = 'rounded-2xl bg-[#042818] border border-goldMid/35 p-3 flex items-center justify-between';
-                row.innerHTML = `
-                    <div class="flex items-center gap-2.5">
-                        <i class="fa-solid ${srv.icon} text-goldLight"></i>
-                        <span class="text-xs sm:text-sm font-bold text-white">${srv.title} ${srv.titleEn ? '• ' + srv.titleEn : ''}</span>
+            if (!box) return;
+            box.innerHTML = appData.services.map((s, i) => `
+                <div class="rounded-xl bg-[#042818] border border-goldMid/40 p-2.5 flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-2">
+                        <div class="w-8 h-8 rounded-lg gold-metallic-btn flex items-center justify-center text-sm"><i class="fa-solid ${s.icon}"></i></div>
+                        <span class="text-xs font-bold text-white">${s.title}</span>
                     </div>
-                    <button onclick="deleteServiceItem(${idx})" class="w-8 h-8 rounded-lg bg-red-500/20 text-red-300 flex items-center justify-center"><i class="fa-solid fa-trash text-xs"></i></button>
-                `;
-                box.appendChild(row);
-            });
+                    <button onclick="deleteService(${i})" class="px-2 py-1 rounded bg-red-900/70 text-red-100 text-[10px] font-bold">حذف</button>
+                </div>
+            `).join('');
         }
 
-        function renderAdminBookings() {
-            const list = document.getElementById('admBookingsList');
-            const bookings = appData.bookings || [];
-            document.getElementById('admBookingsCount').textContent = bookings.length;
-            list.innerHTML = '';
-            if (!bookings.length) {
-                list.innerHTML = `<p class="text-xs text-goldLight/80">${isEn() ? 'No booking requests recorded yet.' : 'لا توجد طلبات حجز مسجلة حالياً.'}</p>`;
-                return;
-            }
-            bookings.forEach((b, idx) => {
-                const row = document.createElement('div');
-                row.className = 'rounded-xl bg-[#042818] border border-goldMid/30 p-3 flex items-center justify-between gap-2 text-xs';
-                row.innerHTML = `
-                    <div>
-                        <strong class="text-white">${b.name}</strong> — <span class="text-goldLight" dir="ltr">${b.phone}</span>
-                        <span class="block text-[#CFE8DC] mt-0.5">${b.plotTitle} ${b.price ? '(' + b.price + ')' : ''} • ${b.date}</span>
-                    </div>
-                    <button onclick="deleteSingleBooking(${idx})" class="w-7 h-7 rounded-lg bg-red-500/20 text-red-300 flex items-center justify-center shrink-0"><i class="fa-solid fa-trash text-[11px]"></i></button>
-                `;
-                list.appendChild(row);
-            });
-        }
-
-        function deleteSingleBooking(idx) {
-            appData.bookings.splice(idx, 1);
-            persistAppData();
-            renderAdminBookings();
-        }
-
-        function clearBookingsLog() {
-            appData.bookings = [];
-            persistAppData();
-            renderAdminBookings();
-            showToast(isEn() ? 'Bookings cleared' : 'تم مسح طلبات الحجز');
-        }
-
-        function renderAdminInspections() {
-            const list = document.getElementById('admInspectionsList');
-            const inspections = appData.inspections || [];
-            document.getElementById('admInspectionsCount').textContent = inspections.length;
-            list.innerHTML = '';
-            if (!inspections.length) {
-                list.innerHTML = `<p class="text-xs text-goldLight/80">${isEn() ? 'No inspection requests recorded yet.' : 'لا توجد طلبات معاينة مسجلة حالياً.'}</p>`;
-                return;
-            }
-            inspections.forEach((insp, idx) => {
-                const row = document.createElement('div');
-                row.className = 'rounded-xl bg-[#042818] border border-goldMid/30 p-3 flex items-center justify-between gap-2 text-xs';
-                row.innerHTML = `
-                    <div>
-                        <strong class="text-white">${insp.name}</strong> — <span class="text-goldLight" dir="ltr">${insp.phone}</span>
-                        <span class="block text-[#CFE8DC] mt-0.5">${insp.plotTitle}</span>
-                        <span class="block text-emerald-300 mt-0.5"><i class="fa-regular fa-clock mx-1"></i>${insp.visitDate} | ${insp.timeSlot}</span>
-                    </div>
-                    <button onclick="deleteSingleInspection(${idx})" class="w-7 h-7 rounded-lg bg-red-500/20 text-red-300 flex items-center justify-center shrink-0"><i class="fa-solid fa-trash text-[11px]"></i></button>
-                `;
-                list.appendChild(row);
-            });
-        }
-
-        function deleteSingleInspection(idx) {
-            appData.inspections.splice(idx, 1);
-            persistAppData();
-            renderAdminInspections();
-        }
-
-        function clearInspectionsLog() {
-            appData.inspections = [];
-            persistAppData();
-            renderAdminInspections();
-            showToast(isEn() ? 'Inspections cleared' : 'تم مسح طلبات المعاينة');
-        }
-
+        // ==================== JSON BACKUP ====================
         function exportJsonBackup() {
             const blob = new Blob([JSON.stringify(appData, null, 2)], { type: 'application/json' });
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
             a.href = url;
-            a.download = 'aleem-realestate-analytics-backup.json';
+            a.download = `aleem-backup-${Date.now()}.json`;
             a.click();
             URL.revokeObjectURL(url);
-            showToast(isEn() ? 'JSON backup exported' : 'تم تصدير نسخة JSON');
         }
 
-        function importJsonBackup(e) {
-            const file = e.target.files[0];
+        function importJsonBackup(event) {
+            const file = event.target.files && event.target.files[0];
             if (!file) return;
             const reader = new FileReader();
-            reader.onload = ev => {
+            reader.onload = (e) => {
                 try {
-                    const parsed = JSON.parse(ev.target.result);
-                    appData = Object.assign({}, JSON.parse(JSON.stringify(DEFAULT_DATA)), parsed);
+                    const parsed = JSON.parse(e.target.result);
+                    appData = Object.assign({}, DEFAULT_DATA, parsed, {
+                        brand: Object.assign({}, DEFAULT_DATA.brand, parsed.brand || {})
+                    });
+                    if (Array.isArray(appData.ads)) {
+                        appData.ads = appData.ads.map(ad => Object.assign({ video: '' }, ad));
+                    }
                     persistAppData();
-                    applyTheme(appData.theme || 'emerald-gold');
+                    applyTheme(appData.theme);
                     applyLanguageUI();
                     openAdminPanel('ads');
-                    showToast(isEn() ? 'Data imported successfully' : 'تم استيراد البيانات بنجاح');
+                    showToast(isEn() ? 'Backup imported successfully' : 'تم استيراد النسخة الاحتياطية بنجاح');
                 } catch (err) {
                     showToast(isEn() ? 'Invalid JSON file' : 'ملف JSON غير صالح');
                 }
@@ -2619,26 +2738,41 @@
         }
 
         function resetAllToDefault() {
-            const currentLang = appData.lang || 'ar';
+            if (!confirm(isEn() ? 'Reset all data to defaults?' : 'استعادة جميع الإعدادات الافتراضية؟')) return;
             appData = JSON.parse(JSON.stringify(DEFAULT_DATA));
-            appData.lang = currentLang;
             persistAppData();
-            applyTheme(appData.theme);
+            applyTheme('emerald-gold');
             applyLanguageUI();
             openAdminPanel('ads');
-            showToast(isEn() ? 'Defaults restored' : 'تمت استعادة الإعدادات الافتراضية');
+            showToast(isEn() ? 'Restored defaults' : 'تمت استعادة الإعدادات الافتراضية');
         }
 
-        function toggleSideDrawer() {
-            document.getElementById('sideDrawer').classList.toggle('hidden');
-        }
+        // ==================== INIT ====================
+        function initApp() {
+            // Load theme
+            if (appData.theme && appData.theme !== 'emerald-gold') {
+                document.documentElement.setAttribute('data-theme', appData.theme);
+            }
+            // Sync hero video element creation (if not present)
+            if (!document.getElementById('heroSlideVideo')) {
+                const img = document.getElementById('heroSlideImg');
+                if (img) {
+                    const vid = document.createElement('video');
+                    vid.id = 'heroSlideVideo';
+                    vid.className = 'hidden w-full h-full object-cover absolute inset-0';
+                    vid.autoplay = true;
+                    vid.muted = true;
+                    vid.loop = true;
+                    vid.playsInline = true;
+                    img.parentNode.insertBefore(vid, img.nextSibling);
+                }
+            }
 
-        // ==================== INITIALIZATION ====================
-        window.addEventListener('DOMContentLoaded', () => {
-            recordAndGetVisitors24h();
-            applyTheme(appData.theme || 'emerald-gold');
             applyLanguageUI();
-        });
+            renderAdminKPIs();
+        }
+
+        document.addEventListener('DOMContentLoaded', initApp);
     </script>
 </body>
 </html>
